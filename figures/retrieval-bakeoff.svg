@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" role="img" aria-labelledby="t d">
+  <title id="t">Retrieval bake-off: recall at 5 for keyword search, hybrid and embeddings only</title>
+  <desc id="d">On 60 test questions, keyword search (BM25) found the target document in the top 5 (strict scoring) for 83.3 percent (95 percent interval 72.0 to 90.7), the hybrid for 80.0 percent (68.2 to 88.2) and embeddings only for 75.0 percent (62.8 to 84.2). On the 48 English questions the figures were 95.8, 91.7 and 87.5 percent; on the 12 Spanish questions about English text 33.3, 33.3 and 25.0 percent. Under the plan's rule the three are not distinguishable at n=60; a diagnostic paired test found no pair below p 0.05.</desc>
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: #F4F8FF; }
+    .t { font-size: 18px; font-weight: 700; }
+    .sub { font-size: 13px; fill: #C8DAED; }
+    .s { font-size: 12.5px; fill: #C8DAED; }
+    .s1 { font-size: 12.5px; fill: #F4F8FF; }
+    .b { font-weight: 700; }
+    .v { font-size: 13px; font-weight: 700; }
+    .big { font-size: 26px; font-weight: 700; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; fill: #16B8D8; }
+    .ko { font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; fill: #F28A45; }
+    .ax { font-size: 12px; fill: #C8DAED; }
+    .grid { stroke: #295176; stroke-width: 1; }
+    .base { stroke: #C8DAED; stroke-width: 1; }
+    .panel { fill: #102C49; stroke: #295176; stroke-width: 1.5; }
+  </style>
+  <rect width="760" height="460" fill="#081827"/>
+  <text x="20" y="30" class="t">Retrieval bake-off: finding the right document in the top 5</text>
+  <text x="20" y="50" class="sub">60 test questions, private knowledge corpus of 10,578 indexed passages. Recall@5, strict (exact target document).</text>
+  <rect x="20" y="64" width="12" height="12" rx="3" fill="#2678DC"/>
+  <text x="38" y="75" class="s1">All 60 (95% interval)</text>
+  <rect x="210" y="64" width="12" height="12" rx="3" fill="#16B8D8"/>
+  <text x="228" y="75" class="s1">English, 48</text>
+  <rect x="400" y="64" width="12" height="12" rx="3" fill="#F28A45"/>
+  <text x="418" y="75" class="s1">Spanish asking about English text, 12</text>
+  <line x1="70" x2="740" y1="330.0" y2="330.0" class="base"/>
+  <text x="62" y="334.0" class="ax" text-anchor="end">0%</text>
+  <line x1="70" x2="740" y1="284.0" y2="284.0" class="grid"/>
+  <text x="62" y="288.0" class="ax" text-anchor="end">20%</text>
+  <line x1="70" x2="740" y1="238.0" y2="238.0" class="grid"/>
+  <text x="62" y="242.0" class="ax" text-anchor="end">40%</text>
+  <line x1="70" x2="740" y1="192.0" y2="192.0" class="grid"/>
+  <text x="62" y="196.0" class="ax" text-anchor="end">60%</text>
+  <line x1="70" x2="740" y1="146.0" y2="146.0" class="grid"/>
+  <text x="62" y="150.0" class="ax" text-anchor="end">80%</text>
+  <line x1="70" x2="740" y1="100.0" y2="100.0" class="grid"/>
+  <text x="62" y="104.0" class="ax" text-anchor="end">100%</text>
+  <rect x="110.0" y="138.4" width="44" height="191.6" rx="3" fill="#2678DC"/>
+  <text x="132.0" y="113.4" class="v" text-anchor="middle">83.3</text>
+  <rect x="160.0" y="109.7" width="44" height="220.3" rx="3" fill="#16B8D8"/>
+  <text x="182.0" y="101.7" class="v" text-anchor="middle">95.8</text>
+  <rect x="210.0" y="253.4" width="44" height="76.6" rx="3" fill="#F28A45"/>
+  <text x="232.0" y="245.4" class="v" text-anchor="middle">33.3</text>
+  <line x1="132.0" x2="132.0" y1="164.4" y2="121.4" stroke="#F4F8FF" stroke-width="1.5"/>
+  <line x1="125.0" x2="139.0" y1="164.4" y2="164.4" stroke="#F4F8FF" stroke-width="1.5"/>
+  <line x1="125.0" x2="139.0" y1="121.4" y2="121.4" stroke="#F4F8FF" stroke-width="1.5"/>
+  <text x="182.0" y="352" class="s1" text-anchor="middle" style="font-weight:700">Keyword search (BM25)</text>
+  <rect x="333.33333333333337" y="146.0" width="44" height="184.0" rx="3" fill="#2678DC"/>
+  <text x="355.33333333333337" y="119.1" class="v" text-anchor="middle">80.0</text>
+  <rect x="383.33333333333337" y="119.1" width="44" height="210.9" rx="3" fill="#16B8D8"/>
+  <text x="405.33333333333337" y="111.1" class="v" text-anchor="middle">91.7</text>
+  <rect x="433.33333333333337" y="253.4" width="44" height="76.6" rx="3" fill="#F28A45"/>
+  <text x="455.33333333333337" y="245.4" class="v" text-anchor="middle">33.3</text>
+  <line x1="355.33333333333337" x2="355.33333333333337" y1="173.1" y2="127.1" stroke="#F4F8FF" stroke-width="1.5"/>
+  <line x1="348.33333333333337" x2="362.33333333333337" y1="173.1" y2="173.1" stroke="#F4F8FF" stroke-width="1.5"/>
+  <line x1="348.33333333333337" x2="362.33333333333337" y1="127.1" y2="127.1" stroke="#F4F8FF" stroke-width="1.5"/>
+  <text x="405.33333333333337" y="352" class="s1" text-anchor="middle" style="font-weight:700">Hybrid (BM25 + embeddings)</text>
+  <rect x="556.6666666666667" y="157.5" width="44" height="172.5" rx="3" fill="#2678DC"/>
+  <text x="578.6666666666667" y="128.3" class="v" text-anchor="middle">75.0</text>
+  <rect x="606.6666666666667" y="128.8" width="44" height="201.2" rx="3" fill="#16B8D8"/>
+  <text x="628.6666666666667" y="120.8" class="v" text-anchor="middle">87.5</text>
+  <rect x="656.6666666666667" y="272.5" width="44" height="57.5" rx="3" fill="#F28A45"/>
+  <text x="678.6666666666667" y="264.5" class="v" text-anchor="middle">25.0</text>
+  <line x1="578.6666666666667" x2="578.6666666666667" y1="185.6" y2="136.3" stroke="#F4F8FF" stroke-width="1.5"/>
+  <line x1="571.6666666666667" x2="585.6666666666667" y1="185.6" y2="185.6" stroke="#F4F8FF" stroke-width="1.5"/>
+  <line x1="571.6666666666667" x2="585.6666666666667" y1="136.3" y2="136.3" stroke="#F4F8FF" stroke-width="1.5"/>
+  <text x="628.6666666666667" y="352" class="s1" text-anchor="middle" style="font-weight:700">Embeddings only</text>
+  <text x="20" y="374" class="s">Not distinguishable at n=60 (plan's rule: gaps under about 10 points). Diagnostic exact McNemar test: no pair below p 0.05.</text>
+  <text x="20" y="391" class="s">Keyword search kept as provisional working retriever, hybrid as alternative.</text>
+  <text x="20" y="408" class="s">Its ranked results (ids and ranks) reproduced on G3-3.</text>
+  <text x="20" y="425" class="s">Recall measured; 95% Wilson intervals per method (not a paired test). Two further embedding models were not scored.</text>
+  <text x="20" y="447" class="ko">CROSS-LANGUAGE RETRIEVAL IS THE WEAK POINT FOR EVERY METHOD TESTED.</text>
+</svg>

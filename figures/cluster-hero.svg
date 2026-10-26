@@ -33,7 +33,7 @@
   <text x="60" y="130" style="font-size:40px;font-weight:700;letter-spacing:-0.01em">Measuring useful work</text>
   <text x="60" y="176" style="font-size:40px;font-weight:700;letter-spacing:-0.01em">on refurbished mini PCs</text>
   <text x="60" y="212" style="font-size:18px;fill:#C8DAED">Seven CPU-only nodes. No internet uplink.</text>
-  <text x="60" y="238" style="font-size:18px;fill:#C8DAED">Four controlled experiments. Hash-checked evidence, exceptions disclosed.</text>
+  <text x="60" y="238" style="font-size:18px;fill:#C8DAED">Four controlled experiments.</text>
   <text x="60" y="290" class="k" style="font-size:13px">7</text><text x="80" y="290" class="s">nodes, 35 W each, no GPU</text>
   <text x="60" y="318" class="k" style="font-size:13px">4</text><text x="80" y="318" class="s">experiments, evidence hash-checked (exceptions disclosed)</text>
   <text x="60" y="346" class="s">No internet uplink. WAN port unplugged (operator check).</text>

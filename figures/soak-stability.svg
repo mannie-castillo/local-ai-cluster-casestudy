@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="430" viewBox="0 0 760 430" role="img" aria-labelledby="t d">
+  <title id="t">Overnight soak: hourly median throughput of Qwen3 4B Instruct on G3-2 and G3-5</title>
+  <desc id="d">Over a 3 hour 39 minute unattended soak on two 16 GB nodes, 1,355 requests ran with 0 failures and no slowdown. Hourly true median throughput of Qwen3 4B Instruct on long answers (100 or more output tokens, 4 to 10 per hour) stayed between 10.595 and 10.62 tokens per second on G3-2 and between 10.58 and 10.59 on G3-5; the last hour is partial. Temperature was not measured and long answers were not scored.</desc>
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: #F4F8FF; }
+    .t { font-size: 18px; font-weight: 700; }
+    .sub { font-size: 13px; fill: #C8DAED; }
+    .s { font-size: 12.5px; fill: #C8DAED; }
+    .s1 { font-size: 12.5px; fill: #F4F8FF; }
+    .b { font-weight: 700; }
+    .v { font-size: 13px; font-weight: 700; }
+    .big { font-size: 26px; font-weight: 700; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; fill: #16B8D8; }
+    .ko { font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; fill: #F28A45; }
+    .ax { font-size: 12px; fill: #C8DAED; }
+    .grid { stroke: #295176; stroke-width: 1; }
+    .base { stroke: #C8DAED; stroke-width: 1; }
+    .panel { fill: #102C49; stroke: #295176; stroke-width: 1.5; }
+  </style>
+  <rect width="760" height="430" fill="#081827"/>
+  <text x="20" y="30" class="t">Overnight soak: throughput held flat for 3.5 hours</text>
+  <text x="20" y="50" class="sub">Qwen3 4B Instruct, median tok/s of long answers (100+ tokens) per clock hour. Two nodes, unattended.</text>
+  <line x1="70" x2="470" y1="330.0" y2="330.0" class="base"/>
+  <text x="62" y="334.0" class="ax" text-anchor="end">0</text>
+  <line x1="70" x2="470" y1="298.6" y2="298.6" class="grid"/>
+  <text x="62" y="302.6" class="ax" text-anchor="end">2</text>
+  <line x1="70" x2="470" y1="267.1" y2="267.1" class="grid"/>
+  <text x="62" y="271.1" class="ax" text-anchor="end">4</text>
+  <line x1="70" x2="470" y1="235.7" y2="235.7" class="grid"/>
+  <text x="62" y="239.7" class="ax" text-anchor="end">6</text>
+  <line x1="70" x2="470" y1="204.3" y2="204.3" class="grid"/>
+  <text x="62" y="208.3" class="ax" text-anchor="end">8</text>
+  <line x1="70" x2="470" y1="172.9" y2="172.9" class="grid"/>
+  <text x="62" y="176.9" class="ax" text-anchor="end">10</text>
+  <line x1="70" x2="470" y1="141.4" y2="141.4" class="grid"/>
+  <text x="62" y="145.4" class="ax" text-anchor="end">12</text>
+  <line x1="70" x2="470" y1="110.0" y2="110.0" class="grid"/>
+  <text x="62" y="114.0" class="ax" text-anchor="end">14</text>
+  <text x="110.0" y="350" class="ax" text-anchor="middle">02h</text>
+  <text x="216.7" y="350" class="ax" text-anchor="middle">03h</text>
+  <text x="323.3" y="350" class="ax" text-anchor="middle">04h</text>
+  <text x="430.0" y="350" class="ax" text-anchor="middle">05h</text>
+  <text x="270.0" y="370" class="ax" text-anchor="middle">Clock hour of the run (05h is partial, run ended 05:39)</text>
+  <rect x="20" y="64" width="12" height="12" rx="3" fill="#2678DC"/>
+  <text x="38" y="75" class="s1">G3-2, 16 GB</text>
+  <polyline points="110.0,163.4 216.7,163.5 323.3,163.3 430.0,163.1" fill="none" stroke="#2678DC" stroke-width="2.5"/>
+  <circle cx="110.0" cy="163.4" r="4" fill="#2678DC"/>
+  <circle cx="216.7" cy="163.5" r="4" fill="#2678DC"/>
+  <circle cx="323.3" cy="163.3" r="4" fill="#2678DC"/>
+  <circle cx="430.0" cy="163.1" r="4" fill="#2678DC"/>
+  <rect x="160" y="64" width="12" height="12" rx="3" fill="#F28A45"/>
+  <text x="178" y="75" class="s1">G3-5, 16 GB</text>
+  <polyline points="110.0,163.7 216.7,163.6 323.3,163.7 430.0,163.7" fill="none" stroke="#F28A45" stroke-width="2.5"/>
+  <circle cx="110.0" cy="163.7" r="4" fill="#F28A45"/>
+  <circle cx="216.7" cy="163.6" r="4" fill="#F28A45"/>
+  <circle cx="323.3" cy="163.7" r="4" fill="#F28A45"/>
+  <circle cx="430.0" cy="163.7" r="4" fill="#F28A45"/>
+  <rect x="500" y="80" width="240" height="250" rx="8" class="panel"/>
+  <text x="518" y="118" class="big" style="fill:#16B8D8">1,355</text>
+  <text x="518" y="138" class="s">requests over 3 h 39 min</text>
+  <text x="518" y="174" class="big" style="fill:#16B8D8">0</text>
+  <text x="518" y="194" class="s">failed requests</text>
+  <text x="518" y="230" class="big" style="fill:#16B8D8">0</text>
+  <text x="518" y="250" class="s">slowdowns under the plan's rule</text>
+  <text x="518" y="286" class="big" style="fill:#16B8D8">10.58 to 10.62</text>
+  <text x="518" y="306" class="s">hourly median tok/s, both nodes</text>
+  <text x="20" y="392" class="s">Measured. Only the 10 short quiz questions were scored; long answers were not checked for accuracy. Hourly n: 4 to 10.</text>
+  <text x="20" y="410" class="s">Slowdown rule: below 50 percent of the node's start-of-run median for 3 requests in a row. No temperature measured.</text>
+</svg>

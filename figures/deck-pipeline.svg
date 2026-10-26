@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="480" viewBox="0 0 760 480" role="img" aria-labelledby="t d">
+  <title id="t">Chat to slide deck pipeline: results per model over 10 unattended jobs each</title>
+  <desc id="d">Qwen3 4B Instruct passed all 12 checks on 10 of 10 decks with a median of 68.1 seconds per deck. Hermes 3 8B passed 8 of 10, the other 2 passed 11 of 12. Qwen3 8B passed 10 of 10 in both extension runs, median 126.55 and 129.15 seconds. Qwen3 14B passed 4 of 10, built 4 more with 11 of 12 checks, and produced no deck for 2, in both runs, median about 240 seconds.</desc>
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: #F4F8FF; }
+    .t { font-size: 18px; font-weight: 700; }
+    .sub { font-size: 13px; fill: #C8DAED; }
+    .s { font-size: 12.5px; fill: #C8DAED; }
+    .s1 { font-size: 12.5px; fill: #F4F8FF; }
+    .b { font-weight: 700; }
+    .v { font-size: 13px; font-weight: 700; }
+    .big { font-size: 26px; font-weight: 700; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; fill: #16B8D8; }
+    .ko { font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; fill: #F28A45; }
+    .ax { font-size: 12px; fill: #C8DAED; }
+    .grid { stroke: #295176; stroke-width: 1; }
+    .base { stroke: #C8DAED; stroke-width: 1; }
+    .panel { fill: #102C49; stroke: #295176; stroke-width: 1.5; }
+  </style>
+  <rect width="760" height="480" fill="#081827"/>
+  <text x="20" y="30" class="t">Chat to slide deck: 10 jobs per model, fully unattended</text>
+  <text x="20" y="50" class="sub">A local model writes the deck outline; a processing service on G3-6 builds the PowerPoint and PDF and runs 12 checks.</text>
+  <rect x="20" y="64" width="12" height="12" rx="3" fill="#16B8D8"/>
+  <text x="38" y="75" class="s1">Passed all 12 checks</text>
+  <rect x="220" y="64" width="12" height="12" rx="3" fill="#F28A45"/>
+  <text x="238" y="75" class="s1">Built, 11 of 12 checks</text>
+  <rect x="420" y="64" width="12" height="12" rx="3" fill="#5A6F86"/>
+  <text x="438" y="75" class="s1">No deck (outline invalid after repair)</text>
+  <text x="610" y="104" class="k">MEDIAN PER DECK</text>
+  <text x="20" y="132" class="s1" style="font-weight:700">Qwen3 4B Instruct</text>
+  <text x="20" y="148" class="s">G3-4, overnight</text>
+  <rect x="230.0" y="118" width="358.0" height="30" rx="3" fill="#16B8D8"/>
+  <text x="410.0" y="138" class="v" text-anchor="middle" style="fill:#081827">10</text>
+  <text x="610" y="138" class="s1" style="font-weight:700">68.1 s</text>
+  <text x="20" y="178" class="s1" style="font-weight:700">Hermes 3 8B</text>
+  <text x="20" y="194" class="s">G3-4, overnight</text>
+  <rect x="230.0" y="164" width="286.0" height="30" rx="3" fill="#16B8D8"/>
+  <text x="374.0" y="184" class="v" text-anchor="middle" style="fill:#081827">8</text>
+  <rect x="518.0" y="164" width="70.0" height="30" rx="3" fill="#F28A45"/>
+  <text x="554.0" y="184" class="v" text-anchor="middle" style="fill:#081827">2</text>
+  <text x="610" y="184" class="s1" style="font-weight:700">118.05 s</text>
+  <text x="20" y="224" class="s1" style="font-weight:700">Qwen3 8B</text>
+  <text x="20" y="240" class="s">G3-4, extension run 1</text>
+  <rect x="230.0" y="210" width="358.0" height="30" rx="3" fill="#16B8D8"/>
+  <text x="410.0" y="230" class="v" text-anchor="middle" style="fill:#081827">10</text>
+  <text x="610" y="230" class="s1" style="font-weight:700">126.55 s</text>
+  <text x="20" y="270" class="s1" style="font-weight:700">Qwen3 8B</text>
+  <text x="20" y="286" class="s">G3-4, extension run 2</text>
+  <rect x="230.0" y="256" width="358.0" height="30" rx="3" fill="#16B8D8"/>
+  <text x="410.0" y="276" class="v" text-anchor="middle" style="fill:#081827">10</text>
+  <text x="610" y="276" class="s1" style="font-weight:700">129.15 s</text>
+  <text x="20" y="316" class="s1" style="font-weight:700">Qwen3 14B</text>
+  <text x="20" y="332" class="s">G3-4, extension run 1</text>
+  <rect x="230.0" y="302" width="142.0" height="30" rx="3" fill="#16B8D8"/>
+  <text x="302.0" y="322" class="v" text-anchor="middle" style="fill:#081827">4</text>
+  <rect x="374.0" y="302" width="142.0" height="30" rx="3" fill="#F28A45"/>
+  <text x="446.0" y="322" class="v" text-anchor="middle" style="fill:#081827">4</text>
+  <rect x="518.0" y="302" width="70.0" height="30" rx="3" fill="#5A6F86"/>
+  <text x="554.0" y="322" class="v" text-anchor="middle" style="fill:#081827">2</text>
+  <text x="610" y="322" class="s1" style="font-weight:700">238.5 s</text>
+  <text x="20" y="362" class="s1" style="font-weight:700">Qwen3 14B</text>
+  <text x="20" y="378" class="s">G3-4, extension run 2</text>
+  <rect x="230.0" y="348" width="142.0" height="30" rx="3" fill="#16B8D8"/>
+  <text x="302.0" y="368" class="v" text-anchor="middle" style="fill:#081827">4</text>
+  <rect x="374.0" y="348" width="142.0" height="30" rx="3" fill="#F28A45"/>
+  <text x="446.0" y="368" class="v" text-anchor="middle" style="fill:#081827">4</text>
+  <rect x="518.0" y="348" width="70.0" height="30" rx="3" fill="#5A6F86"/>
+  <text x="554.0" y="368" class="v" text-anchor="middle" style="fill:#081827">2</text>
+  <text x="610" y="368" class="s1" style="font-weight:700">240.2 s</text>
+  <text x="20" y="410" class="s">Every built deck had 10 slides and a PDF. Each failed check (10 in all) is one string missing from the PDF text layer.</text>
+  <text x="20" y="428" class="s">Measured. Cause not yet found. Run 2 repeated run 1's pattern (same counts and failure types, not identical files).</text>
+  <text x="20" y="464" class="s">Extension timings were measured while a soak loaded the build node: not quiet-node benchmarks.</text>
+  <text x="20" y="446" class="s">Slide content accuracy not checked. No temperature measured. Times: true median total per built deck.</text>
+</svg>

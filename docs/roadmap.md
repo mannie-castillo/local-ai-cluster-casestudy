@@ -2,6 +2,12 @@
 
 Four completed experiments answer "what can these models do on this hardware" at the level of recall, reasoning, document grounding and demanding practical work. The remaining experiment asks whether larger models, or a model-plus-solver workflow, overcome the weakness the fourth one found. All of it feeds one deliverable: an evidence-based routing system that chooses not only which model answers a request but which verified tool or workflow the task requires.
 
+## Version 1.1 update (October 2026)
+
+- **Retrieval method: decided provisionally.** Keyword search (BM25) is the working retriever, with a hybrid of keyword and embedding search as the alternative; the three methods tested were not distinguishable on 60 questions, and cross-language questions are the weak point. Full report in [retrieval-bakeoff.md](retrieval-bakeoff.md).
+- **Sustained load and a real tool pipeline: measured.** Hours of unattended load with no failed requests, and a small model driving a slide-deck builder end to end. Full report in [soak-and-deck-pipeline.md](soak-and-deck-pipeline.md).
+- **Big-model trial: planned, not run.** Qwen3 30B-A3B and Gemma 4 26B on G3-4 (32 GB DDR4-2400) and gpt-oss 20B on G3-1 (32 GB DDR4-2400) are planned. No results exist yet and none are claimed. The big-model trial is a load-and-fit check only (does the model load, how much memory it uses); it is separate from Experiment 3, which has its own design.
+
 ## Where things stand
 
 | Workstream | Status | Next milestone |
@@ -12,6 +18,9 @@ Four completed experiments answer "what can these models do on this hardware" at
 | Operational Depth-1 | Pilot complete, verified, exploratory | Expand D3 to three or more validated recovery scenarios per model (folded into Experiment 3) |
 | Experiment 3, larger models and model-plus-solver | Protocol drafted, awaiting operator review; not run | Resource-fit trial on G3-1 (32 GB DDR4-2400), then the three-capability comparison |
 | Model preservation | In progress; last Dell transfer interrupted, not yet accepted | Resume the Dell transfer, then the final acceptance ledger |
+| Sustained load and chat-to-deck pipeline (v1.1) | Measured | Find why one expected text string is missing from some PDFs; explain the slower second G3-6 run |
+| Retrieval bake-off (v1.1) | Closed; keyword search chosen provisionally | Score the two remaining embedding models when a monitored run is approved; improve cross-language retrieval |
+| Big-model trial | Planned, not run | Runs on G3-4 and G3-1, each under its own approval |
 | Control-machine independence from the staging drive | Discovered, not done; of 37 references, 32 repointable, 4 gated, 1 historical (no change needed) | Approve the gated items, then a controlled drive-absent test |
 
 ## What Operational Depth-1 established

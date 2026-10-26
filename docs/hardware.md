@@ -6,6 +6,18 @@ Seven refurbished business mini PCs on a private, offline local network, managed
 
 Windows 11 Pro (23H2 or 22H2) on the six HP nodes and Windows 10 Enterprise on the Dell, as recorded on 6 October 2026. Ollama 0.35.0 on the inference workers G3-2 to G3-6; Open WebUI 0.11.4 on G3-3 (16 GB DDR4-2133) with nomic-embed-text (137M parameters, F16) as the embedding model. Every chat model ran as a 4-bit build from the Ollama library (Q4_K_M, except Hermes 3 8B at Q4_0). The 7 October gpt-oss 20B run on G3-1 (32 GB DDR4-2400) used a temporary Ollama instance started only for that test and stopped afterwards; its version was not separately recorded in the run report.
 
+### Models added in version 1.1
+
+Five models were registered on the workers in October 2026 (G3-2, G3-5 and G3-6, Ollama 0.35.0, no restart needed). Each was registered, passed a single-request load test (the request returned a valid response and the model unloaded afterwards; the answer was not scored), and has not been benchmarked. No speed or capacity claims are made for them.
+
+| Model | Node | Status |
+|---|---|---|
+| Qwen3.5 9B | G3-2 (16 GB DDR4-2400) | Registered, single-request load test passed, not benchmarked |
+| Qwen3.5 4B | G3-2 (16 GB DDR4-2400) | Registered, single-request load test passed, not benchmarked |
+| Qwen3-Embedding 0.6B (embedding model) | G3-2 (16 GB DDR4-2400) | Registered, single-request load test passed, not benchmarked |
+| Gemma 4 E4B | G3-5 (16 GB DDR4-2400) | Registered, single-request load test passed, not benchmarked |
+| BGE-M3 (embedding model) | G3-6 (24 GB DDR4-2400) | Registered, single-request load test passed, not benchmarked |
+
 ## Nodes
 
 | Node | Machine | CPU | Cores / threads | Base / turbo | RAM | Memory layout | Storage |

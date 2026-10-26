@@ -30,7 +30,8 @@
   </style>
   <rect width="1000" height="560" fill="#081827"/>
   <text x="30" y="36" class="t">Cluster architecture</text>
-  <text x="30" y="56" class="sub">Solid: implemented and measured. Dashed: planned or gated. All seven machines are peers on one private LAN. No internet uplink (operator check, not a network test).</text>
+  <text x="30" y="54" class="sub">Solid: implemented and measured. Dashed: planned or gated. All seven machines are peers on one private LAN.</text>
+  <text x="30" y="71" class="sub">No internet uplink (operator check, not a network test).</text>
   <rect x="360" y="80" width="280" height="56" rx="7" class="panel cy"/>
   <text x="500" y="104" class="n" text-anchor="middle">Control machine (HP Envy)</text>
   <text x="500" y="123" class="s" text-anchor="middle">orchestration, bookings, monitoring, evidence</text>

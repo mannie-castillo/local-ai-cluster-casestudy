@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="440" viewBox="0 0 760 440" role="img" aria-labelledby="t d">
+  <title id="t">Extension soak on G3-6: median throughput per model in run 1 and run 2</title>
+  <desc id="d">Two soak runs of about 3.5 hours on G3-6 with 516 and 509 requests and 0 failures. Median tokens per second in the soak phase, run 1 then run 2: Qwen3 4B Instruct 8.19 and 7.62, Gemma 3 12B 3.015 and 2.71, Qwen3 14B 2.61 and 2.555. Cause of the run-to-run difference not established; no temperature measured.</desc>
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: #F4F8FF; }
+    .t { font-size: 18px; font-weight: 700; }
+    .sub { font-size: 13px; fill: #C8DAED; }
+    .s { font-size: 12.5px; fill: #C8DAED; }
+    .s1 { font-size: 12.5px; fill: #F4F8FF; }
+    .b { font-weight: 700; }
+    .v { font-size: 13px; font-weight: 700; }
+    .big { font-size: 26px; font-weight: 700; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; fill: #16B8D8; }
+    .ko { font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; fill: #F28A45; }
+    .ax { font-size: 12px; fill: #C8DAED; }
+    .grid { stroke: #295176; stroke-width: 1; }
+    .base { stroke: #C8DAED; stroke-width: 1; }
+    .panel { fill: #102C49; stroke: #295176; stroke-width: 1.5; }
+  </style>
+  <rect width="760" height="440" fill="#081827"/>
+  <text x="20" y="30" class="t">Three models on G3-6 (24 GB): two soak runs of about 3.5 hours</text>
+  <text x="20" y="50" class="sub">Median output tokens per second in the soak phase. Run 1 in the morning, run 2 overnight. 0 failed requests in either.</text>
+  <rect x="20" y="64" width="12" height="12" rx="3" fill="#2678DC"/>
+  <text x="38" y="75" class="s1">Run 1, 516 requests</text>
+  <rect x="200" y="64" width="12" height="12" rx="3" fill="#F28A45"/>
+  <text x="218" y="75" class="s1">Run 2, 509 requests</text>
+  <line x1="70" x2="740" y1="300.0" y2="300.0" class="base"/>
+  <text x="62" y="304.0" class="ax" text-anchor="end">0</text>
+  <line x1="70" x2="740" y1="260.0" y2="260.0" class="grid"/>
+  <text x="62" y="264.0" class="ax" text-anchor="end">2</text>
+  <line x1="70" x2="740" y1="220.0" y2="220.0" class="grid"/>
+  <text x="62" y="224.0" class="ax" text-anchor="end">4</text>
+  <line x1="70" x2="740" y1="180.0" y2="180.0" class="grid"/>
+  <text x="62" y="184.0" class="ax" text-anchor="end">6</text>
+  <line x1="70" x2="740" y1="140.0" y2="140.0" class="grid"/>
+  <text x="62" y="144.0" class="ax" text-anchor="end">8</text>
+  <line x1="70" x2="740" y1="100.0" y2="100.0" class="grid"/>
+  <text x="62" y="104.0" class="ax" text-anchor="end">10</text>
+  <rect x="140.0" y="136.2" width="50" height="163.8" rx="3" fill="#2678DC"/>
+  <text x="165.0" y="128.2" class="v" text-anchor="middle">8.19</text>
+  <rect x="196.0" y="147.6" width="50" height="152.4" rx="3" fill="#F28A45"/>
+  <text x="221.0" y="139.6" class="v" text-anchor="middle">7.62</text>
+  <text x="193.0" y="322" class="s1" text-anchor="middle" style="font-weight:700">Qwen3 4B Instruct</text>
+  <rect x="363.33333333333337" y="239.7" width="50" height="60.3" rx="3" fill="#2678DC"/>
+  <text x="388.33333333333337" y="231.7" class="v" text-anchor="middle">3.015</text>
+  <rect x="419.33333333333337" y="245.8" width="50" height="54.2" rx="3" fill="#F28A45"/>
+  <text x="444.33333333333337" y="237.8" class="v" text-anchor="middle">2.71</text>
+  <text x="416.33333333333337" y="322" class="s1" text-anchor="middle" style="font-weight:700">Gemma 3 12B</text>
+  <rect x="586.6666666666667" y="247.8" width="50" height="52.2" rx="3" fill="#2678DC"/>
+  <text x="611.6666666666667" y="239.8" class="v" text-anchor="middle">2.61</text>
+  <rect x="642.6666666666667" y="248.9" width="50" height="51.1" rx="3" fill="#F28A45"/>
+  <text x="667.6666666666667" y="240.9" class="v" text-anchor="middle">2.555</text>
+  <text x="639.6666666666667" y="322" class="s1" text-anchor="middle" style="font-weight:700">Qwen3 14B</text>
+  <text x="20" y="350" class="s">Every model was slower in run 2. Within run 1 the 4B start and end checks fell from 7.89 to 6.81 tok/s (2 long answers each);</text>
+  <text x="20" y="368" class="s">run 2 started near that level (6.77) and held (6.78). Cause not established. Measured.</text>
+  <text x="20" y="386" class="s">Part of each run shared G3-6 with the deck service: not quiet-node benchmarks. No temperature measured.</text>
+  <text x="20" y="404" class="s">Long answers not checked for accuracy.</text>
+  <text x="20" y="426" class="k">QUIZ: 4B 42 OF 47 AND 41 OF 46, 14B 23 OF 26 BOTH RUNS, GEMMA 26 OF 26 AND 25 OF 25, SHORT QUIZ ONLY.</text>
+</svg>

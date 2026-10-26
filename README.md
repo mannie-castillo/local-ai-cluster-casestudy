@@ -4,13 +4,13 @@
 
 **A case study in building a private, offline AI environment from seven refurbished mini PCs, and in measuring whether the models on it can do reliable work rather than just generate text.**
 
-Manuel (Mannie) Castillo, October 2026, version 1.0. Status: four experiments complete, evidence re-hashed on 18 October 2026 with exceptions disclosed in [docs/methodology.md](docs/methodology.md); one in design. This document is a living case study and will grow as the next experiment lands. Project status is dated at the end of this page.
+Manuel (Mannie) Castillo, October 2026, version 1.1 (version 1.0 was published on 19 October 2026; see "What is new in version 1.1"). Status: four experiments complete, evidence re-hashed on 18 October 2026 with exceptions disclosed in [docs/methodology.md](docs/methodology.md); one in design. This document is a living case study and will grow as the next experiment lands. Project status is dated at the end of this page.
 
 ---
 
 ## In one paragraph
 
-I built a seven-node, CPU-only, offline AI cluster from retired business mini PCs (six HP ProDesk 600 G3 minis and one Dell OptiPlex 5050, all on DDR4 memory, all 35-watt CPUs, no GPUs, WAN port physically unplugged), then ran a sequence of controlled experiments to find out what the local language models on it can actually be trusted to do. The question was never "can it generate an answer" but "can it complete a task correctly, reliably, and fast enough to be useful on hardware I own." Every result below was produced at 2 to 10 tokens per second, hash-verified (exceptions disclosed in docs/methodology.md), reconciled against its full design matrix, and, where a grader could not decide, adjudicated blind (by me in R5; by a blind AI reviewer in Experiment 2, a disclosed protocol deviation). The short version: these 8B to 14B models are strong at taking in evidence and revising, weak at exact multi-constraint work and at reconciling contradictions, and, in an upper-bound simulation, a tiered routing strategy beats any single model. The automation that runs all of this is custom software, described in "The software behind the cluster" below; a selected subset will be released separately.
+I built a seven-node, CPU-only, offline AI cluster from retired business mini PCs (six HP ProDesk 600 G3 minis and one Dell OptiPlex 5050, all on DDR4 memory, all 35-watt CPUs, no GPUs, WAN port physically unplugged), then ran a sequence of controlled experiments to find out what the local language models on it can actually be trusted to do. The question was never "can it generate an answer" but "can it complete a task correctly, reliably, and fast enough to be useful on hardware I own." Every result from the four experiments was produced at 2 to 10 tokens per second, hash-verified (exceptions disclosed in docs/methodology.md), reconciled against its full design matrix, and, where a grader could not decide, adjudicated blind (by me in R5; by a blind AI reviewer in Experiment 2, a disclosed protocol deviation). The short version: these 8B to 14B models are strong at taking in evidence and revising, weak at exact multi-constraint work and at reconciling contradictions, and, in an upper-bound simulation, a tiered routing strategy beats any single model. The automation that runs all of this is custom software, described in "The software behind the cluster" below; a selected subset will be released separately.
 
 ---
 
@@ -26,6 +26,28 @@ I built a seven-node, CPU-only, offline AI cluster from retired business mini PC
 | **4. The models are strong at diagnosis and revision.** | All four correctly revised an incident diagnosis when new evidence arrived (Depth-1); all four rejected a false premise (Experiment 2). |
 
 Three further results worth knowing: the 14B model could not complete the two-call retrieval workflow inside a 300-second limit on a 16 GB DDR4-2400 node (G3-2) while 8B and 12B models could; a monitoring failure mid-run cancelled the workload, confirmed the model was unloaded and released the node with no human intervention; and Experiment 2's near-perfect scores (46 of 47) showed its questions were too easy to separate the models, which is why R5 was built around harder, conflicting-evidence cases.
+
+---
+
+## What is new in version 1.1
+
+Results measured after version 1.0, through 24 October 2026. None of them changes the four findings above; they test whether the cluster holds up under sustained, unattended work and settle the retrieval method for now. No temperature was measured in any of these runs.
+
+- **Sustained load: no failures, no slowdown.** An overnight soak on G3-2 and G3-5 ran 1,355 requests over 3 h 39 min with 0 failures and no slowdown; the Qwen3 4B Instruct hourly median stayed between 10.58 and 10.62 tokens per second on long answers. Two further soaks of about 3.5 hours on G3-6, including larger models and partly sharing the node with the deck builds (not quiet-node benchmarks), also had 0 failures, though every model was about 2 to 10 percent slower in the second run (cause not established).
+- **A local model can drive a real tool end to end.** In a fully unattended chat-to-slide-deck pipeline, Qwen3 4B Instruct produced 10 of 10 decks that passed all 12 automatic checks, at a median of 68.1 seconds per deck. Qwen3 8B also passed 10 of 10 in both of its runs; Hermes 3 8B passed 8 of 10; Qwen3 14B passed 4 of 10 and produced no deck for 2, in both runs. Every failed check is the same one: an expected text string missing from the PDF (cause not yet known). Slide content accuracy was not checked.
+- **Retrieval: keyword search kept, provisionally.** On 60 test questions against the private knowledge corpus, keyword search (BM25) found the right document in the top 5 for 83.3 percent, a hybrid for 80.0 percent and embeddings only for 75.0 percent. At this sample size the three are not distinguishable. Spanish questions about English text were the weak point for every method (25 to 33 percent).
+- **Five new models registered**, each with a single-request load test only. That is not a benchmark, so no speed claims are made for them ([docs/hardware.md](docs/hardware.md)).
+- **Big-model trial: planned, not run.** A load-and-fit check only, separate from Experiment 3 ([docs/roadmap.md](docs/roadmap.md)).
+
+![Overnight soak: throughput held flat for 3.5 hours on two nodes](figures/soak-stability.svg)
+
+![Chat to slide deck: results per model over 10 unattended jobs each](figures/deck-pipeline.svg)
+
+![Retrieval bake-off: finding the right document in the top 5, by method and language](figures/retrieval-bakeoff.svg)
+
+![Extension soak on G3-6: median throughput per model in run 1 and run 2](figures/soak-g36-runs.svg)
+
+Full reports: [sustained load and the chat-to-deck pipeline](docs/soak-and-deck-pipeline.md) and [the retrieval bake-off](docs/retrieval-bakeoff.md).
 
 ---
 
@@ -55,13 +77,15 @@ One measured detail worth knowing if you build something similar: the same 14B m
 
 ---
 
-## The four full reports
+## The full reports
 
 | Report | Question it answers | Headline |
 |---|---|---|
 | [Experiment 1: the bake-off](docs/experiment-1-bakeoff.md) | How do eight model-and-node combinations compare on 40 questions, and does chaining models beat picking one? | Oracle cascade 34 of 40 vs best single model 32 of 40 (upper bound: escalation decided by the grader; live router untested) |
 | [Experiment 2: reasoning, memory and pushback](docs/experiment-2-reasoning.md) | Can four models reason, hold context, stay consistent and reject a false premise? | 46 of 47 correct: a ceiling effect that drove the next design |
 | [R5: document intelligence](docs/r5-document-intelligence.md) | Can models answer from a private corpus through real retrieval, and is retrieval or reasoning the weak link? | Retrieval holds up; the conflicting-documents case defeats every model |
+| [Sustained load and the chat-to-deck pipeline](docs/soak-and-deck-pipeline.md) (v1.1) | Does the cluster hold up for hours unattended, and can a local model drive a real document-building tool? | 1,355 requests, 0 failures, no slowdown; Qwen3 4B Instruct 10 of 10 decks passed all 12 checks |
+| [Retrieval bake-off](docs/retrieval-bakeoff.md) (v1.1) | Which retrieval method should be the working default: keyword, embeddings or hybrid? | Not distinguishable at n=60; keyword search kept provisionally; cross-language retrieval is the weak point |
 | [Operational Depth-1: demanding practical tasks](docs/operational-depth-1.md) | Can models plan under 12 constraints, diagnose from conflicting evidence, and recover a failed workflow? | 0 of 4 on planning, 4 of 4 on diagnosis, 2 of 4 on recovery |
 
 Summaries of each follow further down this page.
@@ -132,6 +156,7 @@ The measure I keep coming back to is verified correct work per minute of wall-cl
 - **One hardware class.** Everything here is a 35-watt Kaby Lake CPU on DDR4-2400 (DDR4-2133 on G3-3). The relative results may not hold on GPUs or on newer CPUs with faster memory.
 - **Quantized models.** All models ran at 4-bit quantization. Quality differences between quantization levels were not tested.
 - **The conflict-case failure is unexplained.** All four models missed it; I do not yet know whether it is prompting, model capability, or the case itself.
+- **No temperature measured in the version 1.1 runs.** Stability under load is inferred from throughput only.
 - **Experiment 1 and R5 used different question sets**, so their accuracy figures are not directly comparable to each other.
 
 ### What is next
@@ -270,7 +295,7 @@ Two reasons, one practical and one personal.
 
 The practical one: I wanted an AI environment I fully control. No cloud provider, no subscription, no internet link required for it to do its job, and a private document collection that is kept on the local network. The cluster's WAN port is physically unplugged (my own check, not a network test), so the network has no internet uplink.
 
-The personal one: I do not come from a software engineering background. I work in EdTech sales. I wanted to find out how far someone like me could get building real infrastructure by directing AI coding agents, and whether the result would hold up to the kind of scrutiny an engineer would apply. The experiments in this document are my attempt to answer that honestly, including where the models fell short.
+The personal one: Welcome! I'm building some things. I do not come from a software engineering background, and I wanted to find out how far I can get building real infrastructure by directing AI coding agents, and whether the result would hold up to the kind of scrutiny an engineer would apply. The experiments in this document are my attempt to answer that honestly, including where the models fell short.
 
 ---
 
@@ -280,6 +305,7 @@ The personal one: I do not come from a software engineering background. I work i
 - **Model preservation:** a hash-verified copy of every operational model is being distributed across the cluster so that no model depends on a single external drive. The last transfer to the Dell cold archive was interrupted at 17 of 83 files (149.3 of 157.2 GB copied) by an unplanned operating-system restart of the control machine; it resumes once a free-space minimum on the Dell is decided. Six models on hold (five pending licence review, one by operator decision) are excluded from operational scope and from this archive.
 - **Control-machine independence from the staging drive:** a dependency sweep found 37 active references to the external staging drive on the control machine and none on the cluster nodes inspected (G3-1 was not inspected, by rule). 32 can be repointed with reversible, hashed changes, 4 are gated pending approval, and 1 is a historical record that only documents a past location and needs no change (32 + 4 + 1 = 37). The drive was to stay connected and intact until a controlled drive-absent test passes; it was not mounted during the 18 October re-hash.
 - **Safety boundaries:** unchanged. WAN port unplugged (operator check), no internet uplink, G3-1 (32 GB DDR4-2400) never rebooted.
+- **Version 1.1 additions (results through 24 October 2026):** sustained-load soaks, the chat-to-deck pipeline and the retrieval bake-off are measured and reported; five new models are registered with single-request load tests only; the big-model trial is planned, not run. The status lines above keep their original date.
 
 ---
 
@@ -294,6 +320,8 @@ docs/
   experiment-2-reasoning.md        full Experiment 2 report
   r5-document-intelligence.md      full R5 pilot report
   operational-depth-1.md           full Operational Depth-1 pilot report
+  soak-and-deck-pipeline.md        sustained-load soaks and the chat-to-deck pipeline (v1.1)
+  retrieval-bakeoff.md             keyword vs hybrid vs embeddings retrieval (v1.1)
   roadmap.md                       Experiment 3, the routing system
 figures/                           hero, architecture, findings and chart graphics (SVG, self-contained)
 LICENSE                            CC BY 4.0
@@ -315,7 +343,7 @@ The raw evidence behind every number here (run logs, per-answer outputs, scoreca
 
 This case study (text and figures) is licensed under the Creative Commons Attribution 4.0 International licence (CC BY 4.0). See [LICENSE](LICENSE). Code, when released, will carry its own licence.
 
-**How to cite.** Castillo, M. (2026). Measuring Useful Work on a CPU-Only Local AI Cluster, version 1.0. GitHub repository, licensed CC BY 4.0. The CITATION.cff file in this repository carries the same metadata.
+**How to cite.** Castillo, M. (2026). Measuring Useful Work on a CPU-Only Local AI Cluster, version 1.1. GitHub repository, licensed CC BY 4.0. The CITATION.cff file in this repository carries the same metadata.
 
 ---
 
