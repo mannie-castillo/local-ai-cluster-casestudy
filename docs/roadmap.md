@@ -1,6 +1,12 @@
 # Roadmap
 
-Four completed experiments answer "what can these models do on this hardware" at the level of recall, reasoning, document grounding and demanding practical work. The remaining experiment asks whether larger models, or a model-plus-solver workflow, overcome the weakness the fourth one found. All of it feeds one deliverable: an evidence-based routing system that chooses not only which model answers a request but which verified tool or workflow the task requires.
+Four completed experiments answer "what can these models do on this hardware" at the level of recall, reasoning, document grounding and demanding practical work. The next experiment asks whether larger models, or a model-plus-solver workflow, overcome the weakness the fourth one found. All of it feeds one deliverable: an evidence-based routing system that chooses not only which model answers a request but which verified tool or workflow the task requires.
+
+## Version 1.2 update (November 2026)
+
+- **Two experiments designed, not run.** A quantization quality curve for one model on one node ([quantization-curve-design.md](quantization-curve-design.md)) and local visual generation for business visuals, which is paused ([visual-generation-design.md](visual-generation-design.md)). Neither has results.
+- **Model preservation: the Dell cold archive is complete** and the archive ledger is written.
+- **Big-model trial: still planned, not run.**
 
 ## Version 1.1 update (October 2026)
 
@@ -17,11 +23,13 @@ Four completed experiments answer "what can these models do on this hardware" at
 | R5, document intelligence | Pilot complete | 24-case held-out evaluation, deferred pending decision |
 | Operational Depth-1 | Pilot complete, verified, exploratory | Expand D3 to three or more validated recovery scenarios per model (folded into Experiment 3) |
 | Experiment 3, larger models and model-plus-solver | Protocol drafted, awaiting operator review; not run | Resource-fit trial on G3-1 (32 GB DDR4-2400), then the three-capability comparison |
-| Model preservation | In progress; last Dell transfer interrupted, not yet accepted | Resume the Dell transfer, then the final acceptance ledger |
+| Model preservation | Dell cold archive complete and hash-verified (23 October); ledger written | Copy the ledger into the archive (its own approval); place a second copy of the one large model held only on the control machine |
 | Sustained load and chat-to-deck pipeline (v1.1) | Measured | Find why one expected text string is missing from some PDFs; explain the slower second G3-6 run |
 | Retrieval bake-off (v1.1) | Closed; keyword search chosen provisionally | Score the two remaining embedding models when a monitored run is approved; improve cross-language retrieval |
 | Big-model trial | Planned, not run | Runs on G3-4 and G3-1, each under its own approval |
-| Control-machine independence from the staging drive | Discovered, not done; of 37 references, 32 repointable, 4 gated, 1 historical (no change needed) | Approve the gated items, then a controlled drive-absent test |
+| Quantization quality curve (v1.2) | Designed, not run | Confirm the four model files and their provenance, then the first monitored run |
+| Local visual generation (v1.2) | Designed, paused, not run | Complete the readiness checks, then qualify the vision reviewer |
+| Control-machine independence from the staging drive | Evidence folder copied and count-verified (23 October); installer folder copy started and paused incomplete, not claimed; of 37 references, 32 repointable, 4 gated, 1 historical; repointing not yet recorded as complete | Approve the gated items, then a controlled drive-absent test |
 
 ## What Operational Depth-1 established
 
@@ -48,11 +56,11 @@ Candidates in the 20B to 32B range, each with a hash-verified staged copy on the
 Phases, each with its own approval gate:
 
 1. **Readiness.** Read-only assessment of the node's memory, storage, thermal telemetry and software state, using existing records.
-2. **Resource fit.** One model at a time: does it load, how much memory does it use, does it page, what is its practical context ceiling, how fast does it generate. A short bounded run, then a verified clean stop of the inference process (the machine is never shut down or restarted). No benchmarking yet.
+2. **Resource fit.** One model at a time: does it load, how much memory does it use, does it page, what is its practical context ceiling, how fast does it generate. A short bounded run, then a verified clean stop of the inference process (the machine is not shut down or restarted by an agent or remote command). No benchmarking yet.
 3. **The three-capability comparison** on the planning and recovery cases, small and large models on the same node.
 4. **Practical value.** Verified task completion per wall-clock minute for every arm. The question is not whether the big model is more accurate but whether it, or the solver workflow, completes more verified work per minute, or enough more correct work to justify being several times slower.
 
-Two constraints shape this experiment. The test node cannot be safely rebooted, so the plan uses a portable, non-installed inference runtime run as a temporary process, which must be shown to start, stop and clean up without touching the existing installation. And the node currently lacks the thermal logging the monitoring policy requires, which must be resolved before any monitored inference.
+Two constraints shape this experiment. The test node is never restarted by an agent or remote command, so the plan uses a portable, non-installed inference runtime run as a temporary process, which must be shown to start, stop and clean up without touching the existing installation. And the node currently lacks the thermal logging the monitoring policy requires, which must be resolved before any monitored inference.
 
 Generation speed for 20B to 32B models on this node is not yet measured; the resource-fit phase measures it. The resource-fit phase exists to find out which of these models are usable at all before investing a benchmark in them.
 
@@ -71,4 +79,4 @@ Each rule in that table should trace to a measured result. That is the standard 
 
 ## Model preservation
 
-A side workstream, in progress and not yet accepted (status verified through 14 October 2026, 06:45). The goal is that every operational model has at least one hash-verified copy on a cluster node other than the original download drive, with a cold archive on the Dell (16 GB DDR4-2400) holding the models that had no other durable copy. Most of that is done; the last transfer to the Dell was interrupted at 17 of 83 files (149.3 of 157.2 GB) by an unplanned operating-system restart of the control machine, and it resumes once a free-space minimum on the Dell is decided. The final acceptance ledger, which will list every model, where its verified copies are, and the six models on hold (five pending licence review, one by operator decision), has not been produced yet. Until it is, the original download drive was to stay connected and intact; it was not mounted during the 18 October re-hash. A related sweep found 37 active references to that drive on the control machine and none on the cluster nodes inspected (G3-1 was not inspected, by rule); 32 can be repointed with reversible, hashed changes, 4 are gated pending approval, and 1 is a historical record that only documents a past location and needs no change (32 + 4 + 1 = 37). Independence from the drive is claimed only after a controlled drive-absent test passes.
+A side workstream (status verified through 28 October 2026). The goal is that every operational model has at least one hash-verified copy on a cluster node other than the original download drive, with a cold archive on the Dell (16 GB DDR4-2400) holding the models that had no other durable copy. The Dell archive is complete: the transfer that was interrupted at 17 of 83 files on 14 October resumed and finished on 23 October 2026, and all 83 files were independently re-hashed on the node. An archive ledger listing every model and where its verified copies are was written the same day; copying the ledger into the archive is its own approval step. Every copy-allowed model from the original download set now has at least one hash-verified copy on a cluster machine. One large model downloaded later, a candidate for a future load test, is still held only on the control machine's storage; a second copy needs its own approval. Further cold copies were added on 27 October; a cold copy is stored, not registered or used. The staging drive is the original download drive. Its evidence folder was copied to another drive and count-verified on 23 October 2026; the copy of its installer folder was started the same day and paused incomplete, so no verified copy of that folder is claimed. Its copy-allowed models each have at least one hash-verified copy on a cluster machine, as stated earlier in this section. A related sweep found 37 active references to that drive on the control machine and none on the cluster nodes inspected (G3-1 was not inspected; changes there need their own approval); 32 can be repointed with reversible, hashed changes, 4 are gated pending approval, and 1 is a historical record that needs no change (32 + 4 + 1 = 37). Independence from the drive is claimed only after the repointing is complete and a controlled drive-absent test passes.

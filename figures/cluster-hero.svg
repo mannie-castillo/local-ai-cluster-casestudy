@@ -93,6 +93,6 @@
     </g>
     <text x="150" y="212" class="s" style="font-size:11.5px">Six HP ProDesk 600 G3 minis (i7-7700T)</text>
     <text x="150" y="228" class="s" style="font-size:11.5px">and one Dell OptiPlex 5050 (i5-7500T)</text>
-    <text x="150" y="244" class="s" style="font-size:11.5px">Dell: cold model archive in progress, no inference</text>
+    <text x="150" y="244" class="s" style="font-size:11.5px">Dell: cold model archive, no inference</text>
   </g>
 </svg>

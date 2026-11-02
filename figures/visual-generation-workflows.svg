@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="520" viewBox="0 0 1000 520" role="img" aria-labelledby="t d">
+  <title id="t">Local visual generation design: the four workflows to be compared</title>
+  <desc id="d">Design diagram, not a result. Arm A, direct: a text model plans, the renderer renders (1 text-model call, 1 render). Arm B, self-refinement: plan, render, the same model critiques and the same model revises, render again (3 calls, 2 renders). Arm C, cross-model cascade: plan, render, a different model critiques, the first model revises, render again (3 calls, 2 renders). Arm D, independent alternatives: plan twice independently, render both, pick the better by blind review (2 calls, 2 renders). B against C asks whether a different critic helps; C against D asks whether iterating beats generating another option. Six paired cases, one critique and one revision per cascade. Designed, paused, not run.</desc>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#C8DAED"/></marker></defs>
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: #F4F8FF; }
+    .t { font-size: 18px; font-weight: 700; }
+    .sub { font-size: 13px; fill: #C8DAED; }
+    .s { font-size: 12.5px; fill: #C8DAED; }
+    .s1 { font-size: 12.5px; fill: #F4F8FF; }
+    .v { font-size: 13px; font-weight: 700; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; fill: #16B8D8; }
+    .ko { font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; fill: #F28A45; }
+    .ax { font-size: 12px; fill: #C8DAED; }
+    .grid { stroke: #295176; stroke-width: 1; }
+    .base { stroke: #C8DAED; stroke-width: 1; }
+    .panel { fill: #102C49; stroke: #295176; stroke-width: 1.5; }
+    .box { fill: #102C49; stroke: #2678DC; stroke-width: 1.5; }
+    .boxc { fill: #102C49; stroke: #16B8D8; stroke-width: 1.5; }
+    .boxo { fill: #102C49; stroke: #F28A45; stroke-width: 1.5; }
+    .boxw { fill: #102C49; stroke: #C8DAED; stroke-width: 1.5; }
+    .arr { stroke: #C8DAED; stroke-width: 1.5; fill: none; marker-end: url(#ah); }
+  </style>
+  <rect width="1000" height="520" fill="#081827"/>
+  <text x="20" y="30" class="t">Local visual generation: four workflows to compare</text>
+  <text x="20" y="50" class="sub">Same renderer within each comparison, so only the planner and the critic change. Design only.</text>
+  <text x="925" y="84" class="k" text-anchor="middle">CALLS / RENDERS</text>
+  <text x="20" y="116" class="v">A</text>
+  <text x="40" y="116" class="s1" style="font-weight:700">Direct</text>
+  <rect x="40" y="124" width="140" height="36" rx="6" class="box"/>
+  <text x="110.0" y="146.5" class="s1" text-anchor="middle">Plan</text>
+  <path d="M 182 142.0 L 200 142.0" class="arr"/>
+  <rect x="202" y="124" width="140" height="36" rx="6" class="boxc"/>
+  <text x="272.0" y="146.5" class="s1" text-anchor="middle">Render</text>
+  <text x="925" y="147.0" class="v" text-anchor="middle">1 / 1</text>
+  <text x="20" y="190" class="v">B</text>
+  <text x="40" y="190" class="s1" style="font-weight:700">Self-refinement</text>
+  <rect x="40" y="198" width="140" height="36" rx="6" class="box"/>
+  <text x="110.0" y="220.5" class="s1" text-anchor="middle">Plan</text>
+  <path d="M 182 216.0 L 200 216.0" class="arr"/>
+  <rect x="202" y="198" width="140" height="36" rx="6" class="boxc"/>
+  <text x="272.0" y="220.5" class="s1" text-anchor="middle">Render</text>
+  <path d="M 344 216.0 L 362 216.0" class="arr"/>
+  <rect x="364" y="198" width="140" height="36" rx="6" class="boxo"/>
+  <text x="434.0" y="220.5" class="s1" text-anchor="middle">Same model critiques</text>
+  <path d="M 506 216.0 L 524 216.0" class="arr"/>
+  <rect x="526" y="198" width="140" height="36" rx="6" class="box"/>
+  <text x="596.0" y="220.5" class="s1" text-anchor="middle">Same model revises</text>
+  <path d="M 668 216.0 L 686 216.0" class="arr"/>
+  <rect x="688" y="198" width="140" height="36" rx="6" class="boxc"/>
+  <text x="758.0" y="220.5" class="s1" text-anchor="middle">Render</text>
+  <text x="925" y="221.0" class="v" text-anchor="middle">3 / 2</text>
+  <text x="20" y="264" class="v">C</text>
+  <text x="40" y="264" class="s1" style="font-weight:700">Cross-model cascade</text>
+  <rect x="40" y="272" width="140" height="36" rx="6" class="box"/>
+  <text x="110.0" y="294.5" class="s1" text-anchor="middle">Plan</text>
+  <path d="M 182 290.0 L 200 290.0" class="arr"/>
+  <rect x="202" y="272" width="140" height="36" rx="6" class="boxc"/>
+  <text x="272.0" y="294.5" class="s1" text-anchor="middle">Render</text>
+  <path d="M 344 290.0 L 362 290.0" class="arr"/>
+  <rect x="364" y="272" width="140" height="36" rx="6" class="boxo"/>
+  <text x="434.0" y="294.5" class="s1" text-anchor="middle">Other model critiques</text>
+  <path d="M 506 290.0 L 524 290.0" class="arr"/>
+  <rect x="526" y="272" width="140" height="36" rx="6" class="box"/>
+  <text x="596.0" y="294.5" class="s1" text-anchor="middle">First model revises</text>
+  <path d="M 668 290.0 L 686 290.0" class="arr"/>
+  <rect x="688" y="272" width="140" height="36" rx="6" class="boxc"/>
+  <text x="758.0" y="294.5" class="s1" text-anchor="middle">Render</text>
+  <text x="925" y="295.0" class="v" text-anchor="middle">3 / 2</text>
+  <text x="20" y="338" class="v">D</text>
+  <text x="40" y="338" class="s1" style="font-weight:700">Independent alternatives</text>
+  <rect x="40" y="346" width="140" height="36" rx="6" class="box"/>
+  <text x="110.0" y="368.5" class="s1" text-anchor="middle">Plan</text>
+  <path d="M 182 364.0 L 200 364.0" class="arr"/>
+  <rect x="202" y="346" width="140" height="36" rx="6" class="boxc"/>
+  <text x="272.0" y="368.5" class="s1" text-anchor="middle">Render</text>
+  <rect x="40" y="392" width="140" height="36" rx="6" class="box"/>
+  <text x="110.0" y="414.5" class="s1" text-anchor="middle">Plan</text>
+  <path d="M 182 410.0 L 200 410.0" class="arr"/>
+  <rect x="202" y="392" width="140" height="36" rx="6" class="boxc"/>
+  <text x="272.0" y="414.5" class="s1" text-anchor="middle">Render</text>
+  <path d="M 344 364.0 C 358 364.0, 350 387.0, 362 387.0" class="arr"/>
+  <path d="M 344 410.0 C 358 410.0, 350 387.0, 362 387.0" class="arr"/>
+  <rect x="364" y="369.0" width="140" height="36" rx="6" class="boxw"/>
+  <text x="434.0" y="391.5" class="s1" text-anchor="middle">Blind pick</text>
+  <text x="925" y="392.0" class="v" text-anchor="middle">2 / 2</text>
+  <text x="20" y="462" class="s">B against C: does a different critic help? C against D: does iterating beat simply generating another option? One critique and one revision per cascade.</text>
+  <text x="20" y="482" class="s">Six paired cases (a chart, a spatial image, a comic, two matched runs each). Outputs reviewed blind; any local vision reviewer must be qualified first.</text>
+  <text x="20" y="506" class="ko">DESIGNED, PAUSED, NOT RUN. NO IMAGE OR CHART HAS BEEN GENERATED FOR THIS EXPERIMENT.</text>
+</svg>

@@ -70,7 +70,7 @@
   <text x="628.6666666666667" y="352" class="s1" text-anchor="middle" style="font-weight:700">Embeddings only</text>
   <text x="20" y="374" class="s">Not distinguishable at n=60 (plan's rule: gaps under about 10 points). Diagnostic exact McNemar test: no pair below p 0.05.</text>
   <text x="20" y="391" class="s">Keyword search kept as provisional working retriever, hybrid as alternative.</text>
-  <text x="20" y="408" class="s">Its ranked results (ids and ranks) reproduced on G3-3.</text>
+  <text x="20" y="408" class="s">Keyword search's ranked results (ids and ranks) reproduced on G3-3.</text>
   <text x="20" y="425" class="s">Recall measured; 95% Wilson intervals per method (not a paired test). Two further embedding models were not scored.</text>
   <text x="20" y="447" class="ko">CROSS-LANGUAGE RETRIEVAL IS THE WEAK POINT FOR EVERY METHOD TESTED.</text>
 </svg>

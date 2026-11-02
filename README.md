@@ -4,7 +4,7 @@
 
 **A case study in building a private, offline AI environment from seven refurbished mini PCs, and in measuring whether the models on it can do reliable work rather than just generate text.**
 
-Manuel (Mannie) Castillo, October 2026, version 1.1 (version 1.0 was published on 19 October 2026; see "What is new in version 1.1"). Status: four experiments complete, evidence re-hashed on 18 October 2026 with exceptions disclosed in [docs/methodology.md](docs/methodology.md); one in design. This document is a living case study and will grow as the next experiment lands. Project status is dated at the end of this page.
+Manuel (Mannie) Castillo, November 2026, version 1.2 (version 1.0 was published on 19 October 2026 and version 1.1 on 26 October 2026; see "What is new in version 1.2"). Status: four experiments complete, evidence re-hashed on 18 October 2026 with exceptions disclosed in [docs/methodology.md](docs/methodology.md); three in design. This document is a living case study and will grow as the next experiment lands. Project status is dated at the end of this page.
 
 ---
 
@@ -26,6 +26,28 @@ I built a seven-node, CPU-only, offline AI cluster from retired business mini PC
 | **4. The models are strong at diagnosis and revision.** | All four correctly revised an incident diagnosis when new evidence arrived (Depth-1); all four rejected a false premise (Experiment 2). |
 
 Three further results worth knowing: the 14B model could not complete the two-call retrieval workflow inside a 300-second limit on a 16 GB DDR4-2400 node (G3-2) while 8B and 12B models could; a monitoring failure mid-run cancelled the workload, confirmed the model was unloaded and released the node with no human intervention; and Experiment 2's near-perfect scores (46 of 47) showed its questions were too easy to separate the models, which is why R5 was built around harder, conflicting-evidence cases.
+
+---
+
+## What is new in version 1.2
+
+Version 1.2 adds no new measured results. It brings the project status up to date, adds the designs of two planned experiments, and records lessons from running the cluster. Anything below that is not measured is labelled as a design or a calculation.
+
+- **Status refresh.** The cold model archive on the Dell is complete: the transfer finished on 23 October 2026 and all 83 files were independently re-hashed on the node that day (see Project status).
+- **Design: quantization quality curve.** How much answer quality one model loses as its weights are compressed from 8-bit to 4-bit, on one node, with a calculated power analysis of how many paired questions it takes to detect a small loss ([docs/quantization-curve-design.md](docs/quantization-curve-design.md)). Not run.
+- **Design: local visual generation.** Charts drawn from data versus generated images for business visuals, using invented test briefs, with a local vision model as a first-pass reviewer that must itself be qualified first ([docs/visual-generation-design.md](docs/visual-generation-design.md)). Designed, paused, not run.
+
+![Quantization curve design: chance of detecting a quality loss, by number of paired questions (calculated, not measured)](figures/quantization-power.svg)
+
+![Local visual generation design: the four workflows to be compared (design only, not run)](figures/visual-generation-workflows.svg)
+
+### Lessons from operating the cluster
+
+- **Copied, archived and registered are three different states.** A model file sitting on a node is not a model that node can serve. Only the node's own live model list proves that, so it is read on the node before any claim about where a model is.
+- **A failed ping is not a down node.** Two machines here do not answer ping while fully up. Reachability is tested on the management connection instead.
+- **The temperature reading has a ceiling.** The CPU's digital sensor reports temperature as a distance below the CPU's own limit, so it cannot read above that limit. A reading at the limit means "at or above", and the operating system's throttling events are the signal beyond it.
+- **Forty questions cannot separate close models.** A re-analysis of Experiment 1's paired verdicts, and a calculated power table, show that small quality differences need hundreds of paired questions to detect reliably ([docs/quantization-curve-design.md](docs/quantization-curve-design.md)).
+- **Dry runs earn their cost.** Two successive versions of one preparation script, each of which had passed review, still failed in their dry runs, before anything on a node changed. Every state-changing step is dry-run first.
 
 ---
 
@@ -55,7 +77,7 @@ Full reports: [sustained load and the chat-to-deck pipeline](docs/soak-and-deck-
 
 ![Cluster architecture: a control machine above a private LAN with no internet uplink, on which six HP minis and one Dell sit as peers, with roles per node](figures/cluster-architecture.svg)
 
-All seven machines are peers on one private LAN; none is a switch or gateway for another. Each worker runs Ollama and serves one model at a time. The retrieval host (G3-3, 16 GB DDR4-2133) runs Open WebUI with a local embedding model and holds the private knowledge corpus. The control machine (an HP Envy laptop, never a worker) runs the automation: it books a node, loads a model, runs a batch of cases, confirms the model is unloaded, and releases the node, with every script hash-verified before it runs. G3-1 (32 GB DDR4-2400) is reserved for large-model testing and is gated: it is never rebooted and every change to it is approved. The Dell OptiPlex (16 GB DDR4-2400) is being set up as a cold archive for hash-verified copies of the models that had no other durable copy (transfer in progress, see Project status); it runs no inference.
+All seven machines are peers on one private LAN; none is a switch or gateway for another. Each worker runs Ollama and serves one model at a time. The retrieval host (G3-3, 16 GB DDR4-2133) runs Open WebUI with a local embedding model and holds the private knowledge corpus. The control machine (an HP Envy laptop, never a worker) runs the automation: it books a node, loads a model, runs a batch of cases, confirms the model is unloaded, and releases the node, with every script hash-verified before it runs. G3-1 (32 GB DDR4-2400) is reserved for large-model testing and is gated: no agent or remote command restarts it, and every change to it is approved. The Dell OptiPlex (16 GB DDR4-2400) is the cold archive for hash-verified copies of the models that had no other durable copy (complete since 23 October 2026, see Project status); it runs no inference.
 
 ### The hardware
 
@@ -69,9 +91,9 @@ Seven machines, all refurbished by hand. Memory speed is stated for every node b
 | G3-4 | HP ProDesk 600 G3 Mini | i7-7700T, 4c/8t | 32 GB DDR4-2400 | Inference worker |
 | G3-5 | HP ProDesk 600 G3 Mini | i7-7700T, 4c/8t | 16 GB DDR4-2400 | Inference worker |
 | G3-6 | HP ProDesk 600 G3 Mini | i7-7700T, 4c/8t | 24 GB DDR4-2400 (8 GB + 16 GB, flex mode) | Inference worker, evidence backup |
-| Dell | Dell OptiPlex 5050 Micro | i5-7500T, 4c/4t | 16 GB DDR4-2400 | Cold model archive (in progress), no inference |
+| Dell | Dell OptiPlex 5050 Micro | i5-7500T, 4c/4t | 16 GB DDR4-2400 | Cold model archive (complete), no inference |
 
-Several of the HPs started life with an Intel Core i5-6500T. I upgraded them to the i7-7700T, near the ceiling of what the board supports, and brought G3-4 up to 32 GB DDR4-2400 to match G3-1, so two nodes could hold models in the 14B to 27B range. The HPs run 256 GB SATA SSDs, the Dell a 240 GB SSD, and all seven have 1 Gbps Ethernet. Generation on this hardware is memory-bandwidth-bound, so a 14B dense model runs at roughly 2 to 3 tokens per second while a 4B model runs at nearly 10.
+Several of the HPs started life with an Intel Core i5-6500T. I upgraded them to the i7-7700T, near the ceiling of what the board supports, and brought G3-4 up to 32 GB DDR4-2400 to match G3-1, so two nodes could hold models in the 14B to 27B range. The HPs run 256 GB SATA SSDs, the Dell a 240 GB SSD, and all seven have 1 Gbps Ethernet. Generation on this hardware is memory-bandwidth-bound, so a 14B dense model runs at roughly 2 to 3 tokens per second while a 4B model runs at about 10.
 
 One measured detail worth knowing if you build something similar: the same 14B model generated text 24 percent faster on G3-4 (two matched 16 GB DDR4-2400 sticks in dual-channel mode) than on G3-6 (mismatched 8 GB and 16 GB DDR4-2400 sticks, where part of the memory runs single-channel). The two runs were under different conditions (G3-4 rerun alone at its thermal ceiling, G3-6 in a lock-step parallel run), and because reading the prompt takes most of each answer, the end-to-end gain per answer was only about 4 percent. Full inventory in [docs/hardware.md](docs/hardware.md).
 
@@ -103,7 +125,7 @@ I spent as much effort on the measurement discipline as on the hardware, because
 - **Thermal and resource monitoring on every run from Experiment 2 on** (in the 7 October Experiment 1 runs, temperatures were read only on G3-2 and G3-4), with a 300-second per-request limit and a policy that stops a workload if monitoring itself fails.
 - **Evidence is backed up and hash-verified** to a second node after each run, and the backup is checked file by file, except the 7 October Experiment 1 raw files, for which no second copy was found (see Evidence exceptions). The Operational Depth-1 and R5 pilot backups predate later edits to their run records and have not yet been refreshed; a refresh needs the cluster on and its own approval.
 - **Independent review gates.** A separate reviewing agent checks scripts, launches and results at each gate before the next step, and I approve every change to the environment.
-- **Safety boundaries that never moved.** The WAN port stays unplugged (my own physical check, not a network test), so the network has no internet uplink; no firewall, credential, service or scheduled-task change is made without explicit approval, and the reserved node G3-1 (32 GB DDR4-2400) is never rebooted.
+- **Safety boundaries that never moved.** The WAN port stays unplugged (my own physical check, not a network test), so the network has no internet uplink; no firewall, credential, service or scheduled-task change is made without explicit approval, and no agent or remote command restarts the reserved node G3-1 (32 GB DDR4-2400).
 
 Full detail is in [docs/methodology.md](docs/methodology.md).
 
@@ -161,7 +183,7 @@ The measure I keep coming back to is verified correct work per minute of wall-cl
 
 ### What is next
 
-One experiment is in design, gated, not yet run:
+Three experiments are in design and not run: Experiment 3 below, and the two version 1.2 designs (the quantization quality curve, and local visual generation, paused):
 
 - **Experiment 3, larger models and the model-plus-solver workflow.** 20B to 32B models (gpt-oss 20B, DeepSeek-R1 32B, Mistral Small 24B, Qwen3 30B-A3B) on G3-1 (32 GB DDR4-2400), against matched smaller baselines on the same machine. There is already a baseline for that node: gpt-oss 20B ran on it in Experiment 1 (27 of 40, 6.6 tokens per second), so it is a known-feasible first candidate rather than a first attempt. Redesigned around the Depth-1 finding, it separates three capabilities and scores each on its own: constraint extraction (can the model turn natural-language requirements into correct structured constraints, including dependencies, prohibitions and exceptions), constraint solving and verification (can a deterministic solver produce and validate a feasible plan from them), and explanation (can the model explain the verified result without altering it). Smaller and larger models are compared on extraction before any pipeline gain is attributed to model size. It also expands D3 to at least three validated recovery scenarios per model. It begins with a resource-fit trial (does the model load, how fast, how much context) before any benchmarking.
 
@@ -299,13 +321,14 @@ The personal one: Welcome! I'm building some things. I do not come from a softwa
 
 ---
 
-## Project status (status verified through 14 October 2026, 06:45; evidence re-hashed 18 October)
+## Project status (status verified through 28 October 2026; evidence re-hashed 18 October)
 
-- **Experiments:** four complete, evidence re-hashed on 18 October 2026 with exceptions disclosed in docs/methodology.md (Experiment 1, Experiment 2, R5 pilot, Operational Depth-1). Experiment 3 protocol drafted and awaiting operator review; not yet run.
-- **Model preservation:** a hash-verified copy of every operational model is being distributed across the cluster so that no model depends on a single external drive. The last transfer to the Dell cold archive was interrupted at 17 of 83 files (149.3 of 157.2 GB copied) by an unplanned operating-system restart of the control machine; it resumes once a free-space minimum on the Dell is decided. Six models on hold (five pending licence review, one by operator decision) are excluded from operational scope and from this archive.
-- **Control-machine independence from the staging drive:** a dependency sweep found 37 active references to the external staging drive on the control machine and none on the cluster nodes inspected (G3-1 was not inspected, by rule). 32 can be repointed with reversible, hashed changes, 4 are gated pending approval, and 1 is a historical record that only documents a past location and needs no change (32 + 4 + 1 = 37). The drive was to stay connected and intact until a controlled drive-absent test passes; it was not mounted during the 18 October re-hash.
-- **Safety boundaries:** unchanged. WAN port unplugged (operator check), no internet uplink, G3-1 (32 GB DDR4-2400) never rebooted.
-- **Version 1.1 additions (results through 24 October 2026):** sustained-load soaks, the chat-to-deck pipeline and the retrieval bake-off are measured and reported; five new models are registered with single-request load tests only; the big-model trial is planned, not run. The status lines above keep their original date.
+- **Experiments:** four complete, evidence re-hashed on 18 October 2026 with exceptions disclosed in docs/methodology.md (Experiment 1, Experiment 2, R5 pilot, Operational Depth-1). Experiment 3 protocol drafted and awaiting operator review; not yet run. Two further experiments are designed and not run: the quantization quality curve, and local visual generation (paused).
+- **Model preservation:** the Dell cold archive is complete. The transfer finished on 23 October 2026 and all 83 files were independently re-hashed on the node that day, and an archive ledger listing every model and where its verified copies are was written the same day. Every copy-allowed model from the original download set now has at least one hash-verified copy on a cluster machine. One large model downloaded later, a candidate for a future load test, is still held only on the control machine's storage; a second copy needs its own approval. Further cold copies were added to the archive on 27 October; a cold copy is stored, not registered or used. Models pending licence review or held by operator decision stay outside operational scope.
+- **Control-machine independence from the staging drive:** the staging drive's evidence folder was copied to another drive and count-verified on 23 October 2026; the copy of its installer folder was started the same day and paused incomplete, so no verified copy of that folder is claimed. Its copy-allowed models each have at least one hash-verified copy on a cluster machine, as stated under Model preservation above. An earlier sweep found 37 active references to that drive on the control machine and none on the cluster nodes inspected (G3-1 was not inspected; changes there need their own approval): 32 repointable with reversible, hashed changes, 4 gated pending approval, 1 historical (32 + 4 + 1 = 37). Completing the repointing and a controlled drive-absent test are not yet recorded, so independence is not claimed.
+- **Safety boundaries:** unchanged. WAN port unplugged (operator check), no internet uplink, and no agent or remote command restarts G3-1 (32 GB DDR4-2400).
+- **Version 1.1 additions (results through 24 October 2026):** sustained-load soaks, the chat-to-deck pipeline and the retrieval bake-off are measured and reported; five new models are registered with single-request load tests only; the big-model trial is planned, not run.
+- **Version 1.2 (2 November 2026):** no new measured results; status refreshed, two experiment designs and the lessons from operating the cluster added. The big-model trial is still planned, not run.
 
 ---
 
@@ -322,8 +345,10 @@ docs/
   operational-depth-1.md           full Operational Depth-1 pilot report
   soak-and-deck-pipeline.md        sustained-load soaks and the chat-to-deck pipeline (v1.1)
   retrieval-bakeoff.md             keyword vs hybrid vs embeddings retrieval (v1.1)
+  quantization-curve-design.md     planned quantization quality curve, design only (v1.2)
+  visual-generation-design.md      planned local visual generation, design only (v1.2)
   roadmap.md                       Experiment 3, the routing system
-figures/                           hero, architecture, findings and chart graphics (SVG, self-contained)
+figures/                           hero, architecture, findings, chart and design graphics (SVG, self-contained)
 LICENSE                            CC BY 4.0
 CITATION.cff                       citation metadata
 ```
@@ -343,7 +368,7 @@ The raw evidence behind every number here (run logs, per-answer outputs, scoreca
 
 This case study (text and figures) is licensed under the Creative Commons Attribution 4.0 International licence (CC BY 4.0). See [LICENSE](LICENSE). Code, when released, will carry its own licence.
 
-**How to cite.** Castillo, M. (2026). Measuring Useful Work on a CPU-Only Local AI Cluster, version 1.1. GitHub repository, licensed CC BY 4.0. The CITATION.cff file in this repository carries the same metadata.
+**How to cite.** Castillo, M. (2026). Measuring Useful Work on a CPU-Only Local AI Cluster, version 1.2. GitHub repository, licensed CC BY 4.0. The CITATION.cff file in this repository carries the same metadata.
 
 ---
 

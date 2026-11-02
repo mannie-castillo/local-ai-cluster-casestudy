@@ -4,7 +4,7 @@ title: "Measuring Useful Work on a CPU-Only Local AI Cluster"
 authors:
   - family-names: Castillo
     given-names: Manuel
-version: 1.1.0
-date-released: 2026-10-26
+version: 1.2.0
+date-released: 2026-11-02
 license: CC-BY-4.0
 repository-code: "https://github.com/mannie-castillo/local-ai-cluster-casestudy"
