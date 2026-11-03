@@ -311,16 +311,6 @@ Full report: [docs/operational-depth-1.md](docs/operational-depth-1.md)
 
 ---
 
-## Why build this
-
-Two reasons, one practical and one personal.
-
-The practical one: I wanted an AI environment I fully control. No cloud provider, no subscription, no internet link required for it to do its job, and a private document collection that is kept on the local network. The cluster's WAN port is physically unplugged (my own check, not a network test), so the network has no internet uplink.
-
-The personal one: Welcome! I'm building some things. I do not come from a software engineering background, and I wanted to find out how far I can get building real infrastructure by directing AI coding agents, and whether the result would hold up to the kind of scrutiny an engineer would apply. The experiments in this document are my attempt to answer that honestly, including where the models fell short.
-
----
-
 ## Project status (status verified through 28 October 2026; evidence re-hashed 18 October)
 
 - **Experiments:** four complete, evidence re-hashed on 18 October 2026 with exceptions disclosed in docs/methodology.md (Experiment 1, Experiment 2, R5 pilot, Operational Depth-1). Experiment 3 protocol drafted and awaiting operator review; not yet run. Two further experiments are designed and not run: the quantization quality curve, and local visual generation (paused).
