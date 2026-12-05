@@ -4,7 +4,7 @@
 
 **A case study in building a private, offline AI environment from seven refurbished mini PCs, and in measuring whether the models on it can do reliable work rather than just generate text.**
 
-Manuel (Mannie) Castillo, November 2026, version 1.2 (version 1.0 was published on 19 October 2026 and version 1.1 on 26 October 2026; see "What is new in version 1.2"). Status: four experiments complete, evidence re-hashed on 18 October 2026 with exceptions disclosed in [docs/methodology.md](docs/methodology.md); three in design. This document is a living case study and will grow as the next experiment lands. Project status is dated at the end of this page.
+Manuel (Mannie) Castillo, December 2026, version 1.3 (version 1.0 was published on 19 October 2026, version 1.1 on 26 October 2026 and version 1.2 on 2 November 2026; see "What is new in version 1.3"). Status: four experiments complete, evidence re-hashed on 18 October 2026 with exceptions disclosed in [docs/methodology.md](docs/methodology.md); an exploratory image generation survey measured (version 1.3); three experiments in design. This document is a living case study and will grow as the next experiment lands. Project status is dated at the end of this page.
 
 ---
 
@@ -29,13 +29,28 @@ Three further results worth knowing: the 14B model could not complete the two-ca
 
 ---
 
+## What is new in version 1.3
+
+Version 1.3 adds the first measured results for local image generation, run on 30 November and 1 December 2026. Full report: [docs/image-generation-results.md](docs/image-generation-results.md).
+
+- **Pictures render reliably on CPU only.** Two open-weights image models, Z-Image-Turbo and FLUX.2 klein 4B (both Apache 2.0, 8-bit builds), rendered 107 of 107 pictures across all six HP nodes in two capability rounds, with no failures, timeouts or memory stops. A 512 x 512 picture took a median of about 6.6 minutes with FLUX.2 klein 4B and about 15 minutes with Z-Image-Turbo, measured with up to six nodes rendering at once.
+- **Counting is the weak spot.** Two or three objects were right in 10 of 12 pictures; seven was never right (0 of 6). Wrong counts snap to tidy layouts such as a 3 x 3 grid of nine.
+- **Short text is good; long text is mixed.** Short words and titles were spelled correctly almost every time. A seven-word sentence was spelled exactly in both Z-Image-Turbo pictures and garbled in both FLUX.2 pictures. Neither model kept a requested two-line layout.
+- **An older baseline.** Stable Diffusion 1.5 rendered 16 of 16 images on six nodes, but followed briefs poorly (judged by eye, not scored), which is why the newer models were added.
+
+Pictures were judged by eye (AI reviewers with spot checks), a few seeds per capability, so this is a capability map, not a ranking. The formal visual generation experiment, with a qualified reviewer and revision rounds, has not been scored or completed.
+
+![Counting by requested number: FLUX.2 klein 4B and Z-Image-Turbo](figures/image-counting.svg)
+
+---
+
 ## What is new in version 1.2
 
 Version 1.2 adds no new measured results. It brings the project status up to date, adds the designs of two planned experiments, and records lessons from running the cluster. Anything below that is not measured is labelled as a design or a calculation.
 
 - **Status refresh.** The cold model archive on the Dell is complete: the transfer finished on 23 October 2026 and all 83 files were independently re-hashed on the node that day (see Project status).
 - **Design: quantization quality curve.** How much answer quality one model loses as its weights are compressed from 8-bit to 4-bit, on one node, with a calculated power analysis of how many paired questions it takes to detect a small loss ([docs/quantization-curve-design.md](docs/quantization-curve-design.md)). Not run.
-- **Design: local visual generation.** Charts drawn from data versus generated images for business visuals, using invented test briefs, with a local vision model as a first-pass reviewer that must itself be qualified first ([docs/visual-generation-design.md](docs/visual-generation-design.md)). Designed, paused, not run.
+- **Design: local visual generation.** Charts drawn from data versus generated images for business visuals, using invented test briefs, with a local vision model as a first-pass reviewer that must itself be qualified first ([docs/visual-generation-design.md](docs/visual-generation-design.md)). Designed, paused, not run. (Version 1.3 adds an exploratory image survey, and a 30 November technical render test used this design's briefs; the formal experiment has not been scored or completed.)
 
 ![Quantization curve design: chance of detecting a quality loss, by number of paired questions (calculated, not measured)](figures/quantization-power.svg)
 
@@ -176,14 +191,14 @@ The measure I keep coming back to is verified correct work per minute of wall-cl
 - **Small case counts.** Six R5 cases, 12 Experiment 2 cases per model, and one scenario per Depth-1 track are enough to validate a method and surface findings, not to rank models with statistical confidence. I have avoided rankings for that reason.
 - **D1 is one problem.** All four models failing one 12-constraint schedule is an observed limitation and a design opportunity, not proof that models of this size generally cannot plan.
 - **One hardware class.** Everything here is a 35-watt Kaby Lake CPU on DDR4-2400 (DDR4-2133 on G3-3). The relative results may not hold on GPUs or on newer CPUs with faster memory.
-- **Quantized models.** All models ran at 4-bit quantization. Quality differences between quantization levels were not tested.
+- **Quantized models.** All language models ran at 4-bit quantization. Quality differences between quantization levels were not tested.
 - **The conflict-case failure is unexplained.** All four models missed it; I do not yet know whether it is prompting, model capability, or the case itself.
 - **No temperature measured in the version 1.1 runs.** Stability under load is inferred from throughput only.
 - **Experiment 1 and R5 used different question sets**, so their accuracy figures are not directly comparable to each other.
 
 ### What is next
 
-Three experiments are in design and not run: Experiment 3 below, and the two version 1.2 designs (the quantization quality curve, and local visual generation, paused):
+Three experiments are in design and not run: Experiment 3 below, and the two version 1.2 designs (the quantization quality curve, and local visual generation, paused and not scored; a technical render test used its briefs, and an exploratory image survey is reported in version 1.3):
 
 - **Experiment 3, larger models and the model-plus-solver workflow.** 20B to 32B models (gpt-oss 20B, DeepSeek-R1 32B, Mistral Small 24B, Qwen3 30B-A3B) on G3-1 (32 GB DDR4-2400), against matched smaller baselines on the same machine. There is already a baseline for that node: gpt-oss 20B ran on it in Experiment 1 (27 of 40, 6.6 tokens per second), so it is a known-feasible first candidate rather than a first attempt. Redesigned around the Depth-1 finding, it separates three capabilities and scores each on its own: constraint extraction (can the model turn natural-language requirements into correct structured constraints, including dependencies, prohibitions and exceptions), constraint solving and verification (can a deterministic solver produce and validate a feasible plan from them), and explanation (can the model explain the verified result without altering it). Smaller and larger models are compared on extraction before any pipeline gain is attributed to model size. It also expands D3 to at least three validated recovery scenarios per model. It begins with a resource-fit trial (does the model load, how fast, how much context) before any benchmarking.
 
@@ -311,14 +326,15 @@ Full report: [docs/operational-depth-1.md](docs/operational-depth-1.md)
 
 ---
 
-## Project status (status verified through 28 October 2026; evidence re-hashed 18 October)
+## Project status (status verified through 28 October 2026, image generation through 1 December 2026; evidence re-hashed 18 October)
 
-- **Experiments:** four complete, evidence re-hashed on 18 October 2026 with exceptions disclosed in docs/methodology.md (Experiment 1, Experiment 2, R5 pilot, Operational Depth-1). Experiment 3 protocol drafted and awaiting operator review; not yet run. Two further experiments are designed and not run: the quantization quality curve, and local visual generation (paused).
+- **Experiments:** four complete, evidence re-hashed on 18 October 2026 with exceptions disclosed in docs/methodology.md (Experiment 1, Experiment 2, R5 pilot, Operational Depth-1). Experiment 3 protocol drafted and awaiting operator review; not yet run. Two further experiments are designed and not completed: the quantization quality curve (not run), and local visual generation (paused, not scored; a technical render test used its briefs on 30 November 2026). An exploratory image generation survey (two image models, six nodes) was run on 30 November and 1 December 2026; see docs/image-generation-results.md.
 - **Model preservation:** the Dell cold archive is complete. The transfer finished on 23 October 2026 and all 83 files were independently re-hashed on the node that day, and an archive ledger listing every model and where its verified copies are was written the same day. Every copy-allowed model from the original download set now has at least one hash-verified copy on a cluster machine. One large model downloaded later, a candidate for a future load test, is still held only on the control machine's storage; a second copy needs its own approval. Further cold copies were added to the archive on 27 October; a cold copy is stored, not registered or used. Models pending licence review or held by operator decision stay outside operational scope.
 - **Control-machine independence from the staging drive:** the staging drive's evidence folder was copied to another drive and count-verified on 23 October 2026; the copy of its installer folder was started the same day and paused incomplete, so no verified copy of that folder is claimed. Its copy-allowed models each have at least one hash-verified copy on a cluster machine, as stated under Model preservation above. An earlier sweep found 37 active references to that drive on the control machine and none on the cluster nodes inspected (G3-1 was not inspected; changes there need their own approval): 32 repointable with reversible, hashed changes, 4 gated pending approval, 1 historical (32 + 4 + 1 = 37). Completing the repointing and a controlled drive-absent test are not yet recorded, so independence is not claimed.
 - **Safety boundaries:** unchanged. WAN port unplugged (operator check), no internet uplink, and no agent or remote command restarts G3-1 (32 GB DDR4-2400).
 - **Version 1.1 additions (results through 24 October 2026):** sustained-load soaks, the chat-to-deck pipeline and the retrieval bake-off are measured and reported; five new models are registered with single-request load tests only; the big-model trial is planned, not run.
 - **Version 1.2 (2 November 2026):** no new measured results; status refreshed, two experiment designs and the lessons from operating the cluster added. The big-model trial is still planned, not run.
+- **Version 1.3 (December 2026):** first measured image generation results (107 of 107 pictures rendered in two capability rounds, judged by eye); everything else in this status list is unchanged since version 1.2.
 
 ---
 
@@ -337,8 +353,10 @@ docs/
   retrieval-bakeoff.md             keyword vs hybrid vs embeddings retrieval (v1.1)
   quantization-curve-design.md     planned quantization quality curve, design only (v1.2)
   visual-generation-design.md      planned local visual generation, design only (v1.2)
+  image-generation-results.md      exploratory image generation survey, measured (v1.3)
   roadmap.md                       Experiment 3, the routing system
 figures/                           hero, architecture, findings, chart and design graphics (SVG, self-contained)
+  image-samples/                   sixteen sample pictures from the image generation survey (PNG, v1.3)
 LICENSE                            CC BY 4.0
 CITATION.cff                       citation metadata
 ```
@@ -358,7 +376,7 @@ The raw evidence behind every number here (run logs, per-answer outputs, scoreca
 
 This case study (text and figures) is licensed under the Creative Commons Attribution 4.0 International licence (CC BY 4.0). See [LICENSE](LICENSE). Code, when released, will carry its own licence.
 
-**How to cite.** Castillo, M. (2026). Measuring Useful Work on a CPU-Only Local AI Cluster, version 1.2. GitHub repository, licensed CC BY 4.0. The CITATION.cff file in this repository carries the same metadata.
+**How to cite.** Castillo, M. (2026). Measuring Useful Work on a CPU-Only Local AI Cluster, version 1.3. GitHub repository, licensed CC BY 4.0. The CITATION.cff file in this repository carries the same metadata.
 
 ---
 

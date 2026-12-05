@@ -2,6 +2,8 @@
 
 **Status: designed, paused, not run.** This page describes a planned experiment. No image or chart has been generated for it, no result exists, and none is claimed. Everything below is a design and a set of proposed thresholds, not a finding.
 
+**Version 1.3 note.** A separate, exploratory image generation survey has since been run (two newer image models, six nodes, 107 pictures); see [image-generation-results.md](image-generation-results.md). It does not use this page's fixture bank, reviewer or decision rules, so it is not a result of this experiment. The status sentences on this page predate a technical run on 30 November 2026 that rendered this page's briefs with an older image model (16 of 16 images rendered, 5 of 8 chart specifications rendered; not scored, no reviewer, no revision rounds). That run is a render test, not a result of this experiment; no score exists and none is claimed. Two further details below are out of date: the thermal cap is now 6 hours in total at or above 80 C per model per node, and the proposed node roles were not used by the survey.
+
 ## Question
 
 Which installed local model-and-tool combinations produce useful business graphics, detailed pictures and cartoons? Does controlled refinement improve them? And does a cascade (one model plans, another critiques) add value beyond giving a single model the same amount of extra work?

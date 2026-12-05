@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="440" viewBox="0 0 760 440" role="img" aria-labelledby="t d">
+  <title id="t">Image models counting apples: pictures with the exact requested count</title>
+  <desc id="d">Second capability round, 512 by 512 pictures, one picture per seed. Pictures with exactly the requested number of apples. Two apples: FLUX.2 klein 4B 3 of 3, Z-Image-Turbo 3 of 3. Three: 3 of 3 and 1 of 3. Four: 1 of 3 and 3 of 3. Five (including five in a row): 1 of 5 and 4 of 5. Seven: 0 of 3 and 0 of 3. Judged by eye; few seeds per count, not a ranking.</desc>
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: #F4F8FF; }
+    .t { font-size: 18px; font-weight: 700; }
+    .sub { font-size: 13px; fill: #C8DAED; }
+    .s1 { font-size: 12.5px; fill: #F4F8FF; }
+    .v { font-size: 12.5px; font-weight: 700; }
+    .ax { font-size: 12px; fill: #C8DAED; }
+    .grid { stroke: #295176; stroke-width: 1; }
+    .base { stroke: #C8DAED; stroke-width: 1; }
+  </style>
+  <rect width="760" height="440" fill="#081827"/>
+  <text x="20" y="30" class="t">Counting is the weak spot: exact apple counts by requested number</text>
+  <text x="20" y="50" class="sub">Second capability round, 512 x 512, one picture per seed, judged by eye. Few seeds per count: a pattern, not a ranking.</text>
+  <rect x="20" y="64" width="12" height="12" rx="3" fill="#2678DC"/><text x="38" y="75" class="s1">FLUX.2 klein 4B</text>
+  <rect x="200" y="64" width="12" height="12" rx="3" fill="#F28A45"/><text x="218" y="75" class="s1">Z-Image-Turbo</text>
+  <line x1="80" x2="740" y1="340.0" y2="340.0" class="base"/>
+  <text x="72" y="344.0" class="ax" text-anchor="end">0%</text>
+  <line x1="80" x2="740" y1="282.5" y2="282.5" class="grid"/>
+  <text x="72" y="286.5" class="ax" text-anchor="end">25%</text>
+  <line x1="80" x2="740" y1="225.0" y2="225.0" class="grid"/>
+  <text x="72" y="229.0" class="ax" text-anchor="end">50%</text>
+  <line x1="80" x2="740" y1="167.5" y2="167.5" class="grid"/>
+  <text x="72" y="171.5" class="ax" text-anchor="end">75%</text>
+  <line x1="80" x2="740" y1="110.0" y2="110.0" class="grid"/>
+  <text x="72" y="114.0" class="ax" text-anchor="end">100%</text>
+  <rect x="96.0" y="110.0" width="46" height="230.0" rx="3" fill="#2678DC"/>
+  <text x="119.0" y="102.0" class="v" text-anchor="middle">3 of 3</text>
+  <rect x="150.0" y="110.0" width="46" height="230.0" rx="3" fill="#F28A45"/>
+  <text x="173.0" y="102.0" class="v" text-anchor="middle">3 of 3</text>
+  <text x="146.0" y="362" class="s1" text-anchor="middle">2 requested</text>
+  <rect x="228.0" y="110.0" width="46" height="230.0" rx="3" fill="#2678DC"/>
+  <text x="251.0" y="102.0" class="v" text-anchor="middle">3 of 3</text>
+  <rect x="282.0" y="263.3" width="46" height="76.7" rx="3" fill="#F28A45"/>
+  <text x="305.0" y="255.3" class="v" text-anchor="middle">1 of 3</text>
+  <text x="278.0" y="362" class="s1" text-anchor="middle">3 requested</text>
+  <rect x="360.0" y="263.3" width="46" height="76.7" rx="3" fill="#2678DC"/>
+  <text x="383.0" y="255.3" class="v" text-anchor="middle">1 of 3</text>
+  <rect x="414.0" y="110.0" width="46" height="230.0" rx="3" fill="#F28A45"/>
+  <text x="437.0" y="102.0" class="v" text-anchor="middle">3 of 3</text>
+  <text x="410.0" y="362" class="s1" text-anchor="middle">4 requested</text>
+  <rect x="492.0" y="294.0" width="46" height="46.0" rx="3" fill="#2678DC"/>
+  <text x="515.0" y="286.0" class="v" text-anchor="middle">1 of 5</text>
+  <rect x="546.0" y="156.0" width="46" height="184.0" rx="3" fill="#F28A45"/>
+  <text x="569.0" y="148.0" class="v" text-anchor="middle">4 of 5</text>
+  <text x="542.0" y="362" class="s1" text-anchor="middle">5 (two prompts) requested</text>
+  <rect x="624.0" y="338.0" width="46" height="2" fill="#2678DC"/>
+  <text x="647.0" y="332.0" class="v" text-anchor="middle">0 of 3</text>
+  <rect x="678.0" y="338.0" width="46" height="2" fill="#F28A45"/>
+  <text x="701.0" y="332.0" class="v" text-anchor="middle">0 of 3</text>
+  <text x="674.0" y="362" class="s1" text-anchor="middle">7 requested</text>
+  <text x="20" y="396" class="sub">Wrong counts snap to tidy layouts: a 3 x 3 grid of 9 or a ring of 8 for seven, a cross of 5 for three.</text>
+  <text x="20" y="414" class="sub">First round (not shown): five in a row wrong in 3 of 3. Typical time per picture: about 6.6 min (FLUX.2), 15 min (Z-Image).</text>
+</svg>

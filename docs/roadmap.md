@@ -2,6 +2,10 @@
 
 Four completed experiments answer "what can these models do on this hardware" at the level of recall, reasoning, document grounding and demanding practical work. The next experiment asks whether larger models, or a model-plus-solver workflow, overcome the weakness the fourth one found. All of it feeds one deliverable: an evidence-based routing system that chooses not only which model answers a request but which verified tool or workflow the task requires.
 
+## Version 1.3 update (December 2026)
+
+- **Image generation: first measured results.** Two open-weights image models rendered 107 of 107 pictures on all six HP nodes; counting and long text are the weak points ([image-generation-results.md](image-generation-results.md)). This is an exploratory survey; the formal visual generation experiment has not been scored or completed.
+
 ## Version 1.2 update (November 2026)
 
 - **Two experiments designed, not run.** A quantization quality curve for one model on one node ([quantization-curve-design.md](quantization-curve-design.md)) and local visual generation for business visuals, which is paused ([visual-generation-design.md](visual-generation-design.md)). Neither has results.
@@ -28,7 +32,7 @@ Four completed experiments answer "what can these models do on this hardware" at
 | Retrieval bake-off (v1.1) | Closed; keyword search chosen provisionally | Score the two remaining embedding models when a monitored run is approved; improve cross-language retrieval |
 | Big-model trial | Planned, not run | Runs on G3-4 and G3-1, each under its own approval |
 | Quantization quality curve (v1.2) | Designed, not run | Confirm the four model files and their provenance, then the first monitored run |
-| Local visual generation (v1.2) | Designed, paused, not run | Complete the readiness checks, then qualify the vision reviewer |
+| Local visual generation (v1.2) | Designed, paused, not scored or completed (a 30 November render test used its briefs); exploratory image survey measured (v1.3) | A 1024 x 1024 round (designed, not run); qualify the vision reviewer before any automated scoring |
 | Control-machine independence from the staging drive | Evidence folder copied and count-verified (23 October); installer folder copy started and paused incomplete, not claimed; of 37 references, 32 repointable, 4 gated, 1 historical; repointing not yet recorded as complete | Approve the gated items, then a controlled drive-absent test |
 
 ## What Operational Depth-1 established
