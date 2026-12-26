@@ -5,7 +5,7 @@
 
 ## Question
 
-Beyond recalling facts, can these models reason through multi-step problems, hold information across turns, stay consistent when corrected, push back on a false premise, accept a valid correction, and retain context through padding?
+Beyond answering from given passages, can these models reason through multi-step problems, hold information across turns, stay consistent when corrected, push back on a false premise, accept a valid correction, and retain context through padding?
 
 ## Design
 

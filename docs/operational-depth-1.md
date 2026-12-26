@@ -5,7 +5,7 @@
 
 ## Question
 
-Experiments 1, 2 and R5 measured recall, reasoning and document grounding. This one asks the harder operational question: can the models complete difficult multi-step work, recognise when a task cannot be done, and recover when something fails, rather than produce a convincing answer?
+Experiments 1, 2 and R5 measured answering from given text, reasoning and document grounding. This one asks the harder operational question: can the models complete difficult multi-step work, recognise when a task cannot be done, and recover when something fails, rather than produce a convincing answer?
 
 ## Design
 

@@ -1,6 +1,13 @@
 # Roadmap
 
-Four completed experiments answer "what can these models do on this hardware" at the level of recall, reasoning, document grounding and demanding practical work. The next experiment asks whether larger models, or a model-plus-solver workflow, overcome the weakness the fourth one found. All of it feeds one deliverable: an evidence-based routing system that chooses not only which model answers a request but which verified tool or workflow the task requires.
+Four completed experiments answer "what can these models do on this hardware" at the level of answering from given text, reasoning, document grounding and demanding practical work. The next experiment asks whether larger models, or a model-plus-solver workflow, overcome the weakness the fourth one found. All of it feeds one deliverable: an evidence-based routing system that chooses not only which model answers a request but which verified tool or workflow the task requires.
+
+## Version 1.4 update (December 2026)
+
+- **Live cascade: tested, no gain.** With a rule that cannot see the answer key, small-model-first routing scored 32 of 40, the same as the 4B model alone, in about 2.4 times the time ([live-cascade.md](live-cascade.md)). One run, on the questions the rule was designed on; not a held-out test.
+- **Images: 12 follow-up pictures,** including the first three at 1024 x 1024 ([image-generation-results.md](image-generation-results.md)).
+- **Experiment 1 scores corrected** ([experiment-1-bakeoff.md](experiment-1-bakeoff.md)).
+- **Big-model trial: one model run, not reported here.** A larger model that was not on the original list, Qwen3.8 27B, was run on G3-4 in December 2026; its results are not part of this version.
 
 ## Version 1.3 update (December 2026)
 
@@ -23,6 +30,7 @@ Four completed experiments answer "what can these models do on this hardware" at
 | Workstream | Status | Next milestone |
 |---|---|---|
 | Experiment 1, bake-off | Complete | None |
+| Live cascade (v1.4) | Complete, one run on the questions the rule was designed on (not held-out); no gain over the small model alone | A repeat needs held-out questions and a wider gap between the two models; not scheduled |
 | Experiment 2, reasoning | Complete, exploratory | None |
 | R5, document intelligence | Pilot complete | 24-case held-out evaluation, deferred pending decision |
 | Operational Depth-1 | Pilot complete, verified, exploratory | Expand D3 to three or more validated recovery scenarios per model (folded into Experiment 3) |
@@ -30,9 +38,9 @@ Four completed experiments answer "what can these models do on this hardware" at
 | Model preservation | Dell cold archive complete and hash-verified (23 October); ledger written | Copy the ledger into the archive (its own approval); place a second copy of the one large model held only on the control machine |
 | Sustained load and chat-to-deck pipeline (v1.1) | Measured | Find why one expected text string is missing from some PDFs; explain the slower second G3-6 run |
 | Retrieval bake-off (v1.1) | Closed; keyword search chosen provisionally | Score the two remaining embedding models when a monitored run is approved; improve cross-language retrieval |
-| Big-model trial | Planned, not run | Runs on G3-4 and G3-1, each under its own approval |
+| Big-model trial | One model outside the original list run in December 2026, not yet reported; the listed models planned, not run | Runs on G3-4 and G3-1, each under its own approval |
 | Quantization quality curve (v1.2) | Designed, not run | Confirm the four model files and their provenance, then the first monitored run |
-| Local visual generation (v1.2) | Designed, paused, not scored or completed (a 30 November render test used its briefs); exploratory image survey measured (v1.3) | A 1024 x 1024 round (designed, not run); qualify the vision reviewer before any automated scoring |
+| Local visual generation (v1.2) | Designed, paused, not scored or completed (a 30 November render test used its briefs); exploratory image survey measured (v1.3), with 12 follow-up pictures (v1.4) | Qualify the vision reviewer before any automated scoring |
 | Control-machine independence from the staging drive | Evidence folder copied and count-verified (23 October); installer folder copy started and paused incomplete, not claimed; of 37 references, 32 repointable, 4 gated, 1 historical; repointing not yet recorded as complete | Approve the gated items, then a controlled drive-absent test |
 
 ## What Operational Depth-1 established
@@ -55,7 +63,7 @@ The central design question, set by Depth-1: for rule-governed tasks, does a lar
 
 Three arms are compared: smaller models attempting difficult planning directly; larger models attempting the same problems directly; and extraction plus verified solver plus explanation. The original 12-constraint D1 case is a starting diagnostic, not fresh held-out material. Additional independently validated planning cases at graded difficulty, and at least three validated D3 recovery scenarios per model covering distinct failure modes, are prepared before the comparison runs.
 
-Candidates in the 20B to 32B range, each with a hash-verified staged copy on the cluster (gpt-oss 20B and DeepSeek-R1 32B were recorded on G3-1 in the 6 October inventory, to be re-read before use; the others would be placed there under their own approval): gpt-oss 20B, DeepSeek-R1 32B, Mistral Small 24B, Qwen3 30B-A3B, and optionally Qwen3.8 27B. The test node is G3-1 (32 GB DDR4-2400), with matched smaller-model baselines run on the same node so hardware differences cannot be mistaken for model differences. An existing baseline informs the feasibility plan: gpt-oss 20B already ran on G3-1 (32 GB DDR4-2400) in Experiment 1, scoring 27 of 40 at 6.6 tokens per second, so it is a known-feasible first candidate for the resource-fit phase rather than a first attempt at a large model on that machine.
+Candidates in the 20B to 32B range, each with a hash-verified staged copy on the cluster (gpt-oss 20B and DeepSeek-R1 32B were recorded on G3-1 in the 6 October inventory, to be re-read before use; the others would be placed there under their own approval): gpt-oss 20B, DeepSeek-R1 32B, Mistral Small 24B, Qwen3 30B-A3B, and optionally Qwen3.8 27B. The test node is G3-1 (32 GB DDR4-2400), with matched smaller-model baselines run on the same node so hardware differences cannot be mistaken for model differences. An existing baseline informs the feasibility plan: gpt-oss 20B already ran on G3-1 (32 GB DDR4-2400) in Experiment 1, scoring 27 or 28 of 40 at 6.6 tokens per second, so it is a known-feasible first candidate for the resource-fit phase rather than a first attempt at a large model on that machine.
 
 Phases, each with its own approval gate:
 
@@ -73,7 +81,7 @@ Generation speed for 20B to 32B models on this node is not yet measured; the res
 The destination. Based on what has been measured so far, the shape is:
 
 - a fast small model (the 4B model in Experiment 1, the 8B models in Experiment 2), where it was among the fastest and most accurate on those sets, as the default for straightforward requests;
-- escalation to a 12B or 14B model only for request types where a live cascade test shows it pays (the Experiment 1 cascade was an upper bound);
+- escalation to a 12B or 14B model only for request types where a live cascade test shows it pays; the first test, on Experiment 1's questions, did not ([live-cascade.md](live-cascade.md));
 - the retrieval pipeline for anything that should be grounded in the private corpus;
 - a model-plus-solver workflow for exact planning and scheduling, because no model tested did it alone;
 - a larger model for the hardest reasoning, or for constraint extraction, only if Experiment 3 shows a measurable gain in verified work;

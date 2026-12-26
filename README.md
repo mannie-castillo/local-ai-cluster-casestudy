@@ -4,13 +4,13 @@
 
 **A case study in building a private, offline AI environment from seven refurbished mini PCs, and in measuring whether the models on it can do reliable work rather than just generate text.**
 
-Manuel (Mannie) Castillo, December 2026, version 1.3 (version 1.0 was published on 19 October 2026, version 1.1 on 26 October 2026 and version 1.2 on 2 November 2026; see "What is new in version 1.3"). Status: four experiments complete, evidence re-hashed on 18 October 2026 with exceptions disclosed in [docs/methodology.md](docs/methodology.md); an exploratory image generation survey measured (version 1.3); three experiments in design. This document is a living case study and will grow as the next experiment lands. Project status is dated at the end of this page.
+Manuel (Mannie) Castillo, December 2026, version 1.4 (version 1.0 was published on 19 October 2026, version 1.1 on 26 October 2026, version 1.2 on 2 November 2026 and version 1.3 on 4 December 2026; see "What is new in version 1.4"). Status: four experiments complete, evidence re-hashed on 18 October 2026 with exceptions disclosed in [docs/methodology.md](docs/methodology.md); an exploratory image generation survey (versions 1.3 and 1.4) and a live cascade test (version 1.4) measured; three experiments in design. This document is a living case study and will grow as the next experiment lands. Project status is dated at the end of this page.
 
 ---
 
 ## In one paragraph
 
-I built a seven-node, CPU-only, offline AI cluster from retired business mini PCs (six HP ProDesk 600 G3 minis and one Dell OptiPlex 5050, all on DDR4 memory, all 35-watt CPUs, no GPUs, WAN port physically unplugged), then ran a sequence of controlled experiments to find out what the local language models on it can actually be trusted to do. The question was never "can it generate an answer" but "can it complete a task correctly, reliably, and fast enough to be useful on hardware I own." Every result from the four experiments was produced at 2 to 10 tokens per second, hash-verified (exceptions disclosed in docs/methodology.md), reconciled against its full design matrix, and, where a grader could not decide, adjudicated blind (by me in R5; by a blind AI reviewer in Experiment 2, a disclosed protocol deviation). The short version: these 8B to 14B models are strong at taking in evidence and revising, weak at exact multi-constraint work and at reconciling contradictions, and, in an upper-bound simulation, a tiered routing strategy beats any single model. The automation that runs all of this is custom software, described in "The software behind the cluster" below; a selected subset will be released separately.
+I built a seven-node, CPU-only, offline AI cluster from retired business mini PCs (six HP ProDesk 600 G3 minis and one Dell OptiPlex 5050, all on DDR4 memory, all 35-watt CPUs, no GPUs, WAN port physically unplugged), then ran a sequence of controlled experiments to find out what the local language models on it can actually be trusted to do. The question was never "can it generate an answer" but "can it complete a task correctly, reliably, and fast enough to be useful on hardware I own." Every result from the four experiments was produced at 2 to 10 tokens per second, hash-verified (exceptions disclosed in docs/methodology.md), reconciled against its full design matrix, and, where a grader could not decide, adjudicated blind (by me in R5; by a blind AI reviewer in Experiment 2, a disclosed protocol deviation). The short version: these 8B to 14B models are strong at taking in evidence and revising, weak at exact multi-constraint work and at reconciling contradictions, and a tiered routing strategy beat any single model only in a simulation that knew the answers; a first live version did not. The automation that runs all of this is custom software, described in "The software behind the cluster" below; a selected subset will be released separately.
 
 ---
 
@@ -21,11 +21,24 @@ I built a seven-node, CPU-only, offline AI cluster from retired business mini PC
 | Finding | Evidence |
 |---|---|
 | **1. Exact multi-constraint planning points to a model-plus-solver workflow.** | All four models failed the same 12-constraint scheduling task that a deterministic checker proved feasible (Operational Depth-1). That supports investigating a model-plus-solver architecture, which reframes the routing design; one case does not prove larger models cannot do it, and the full workflow is not yet tested. |
-| **2. A tiered routing strategy can beat any single model.** | In an upper-bound simulation, a small-model-first cascade reached 34 of 40 correct; the best single model reached 32 of 40 (Experiment 1). Escalation was decided with knowledge of the correct answers, so a live router with its own confidence signal is still untested. The two-question margin is within noise for 40 questions, and the comparison spans runs on different days. Running the 14B model on every question was the slowest option and not the most accurate. |
+| **2. Tiered routing beat any single model only when it knew the answers.** | In an upper-bound simulation, a small-model-first cascade reached 35 of 40 correct; the best single model reached 33 of 40 (Experiment 1). Escalation was decided with knowledge of the correct answers, so that is an upper bound; the two-question margin is within noise for 40 questions, and the comparison spans runs on different days. In a first live test, a two-model cascade deciding from the small model's own answers scored 32 of 40, the same as the small model alone, in about 2.4 times the time (one run, on the same 40 questions the rule was designed on, not a held-out test; [docs/live-cascade.md](docs/live-cascade.md)). Running the 14B model on every question was the slowest option and not the most accurate. |
 | **3. In the R5 pilot, retrieval was not the bottleneck; reasoning over conflicting evidence was.** | With evidence handed over directly, every model scored 4 of 5; through real retrieval, two models lost nothing; every model that attempted the one case with two conflicting document versions missed it (R5). |
 | **4. The models are strong at diagnosis and revision.** | All four correctly revised an incident diagnosis when new evidence arrived (Depth-1); all four rejected a false premise (Experiment 2). |
 
 Three further results worth knowing: the 14B model could not complete the two-call retrieval workflow inside a 300-second limit on a 16 GB DDR4-2400 node (G3-2) while 8B and 12B models could; a monitoring failure mid-run cancelled the workload, confirmed the model was unloaded and released the node with no human intervention; and Experiment 2's near-perfect scores (46 of 47) showed its questions were too easy to separate the models, which is why R5 was built around harder, conflicting-evidence cases.
+
+---
+
+## What is new in version 1.4
+
+Version 1.4 adds two sets of measured results from December 2026, and corrects the scores and a description in Experiment 1.
+
+- **A live cascade gained nothing over the small model.** Experiment 1's cascade used the answer key to decide when to escalate. With a rule that uses only the small model's own answers, the cascade scored 32 of 40, the same as the 4B model alone, and took about 2.4 times as long. The 14B model alone scored 30. This was one run on the questions the rule was designed on, not a held-out test. Full report: [docs/live-cascade.md](docs/live-cascade.md).
+- **Twelve more pictures, including the first at 1024 x 1024.** All 12 rendered. Judged by eye, 11 matched their prompt and one misspelled its title ("THE QUET HARBOR"). The three 1024 x 1024 pictures took about 21, 25 and 59 minutes each. Details: [docs/image-generation-results.md](docs/image-generation-results.md).
+- **Corrected scores in Experiment 1.** Two scoring faults were found in December 2026. One question could not be passed, because its answer key held a number in a form the grader never matched; fixing it adds one correct answer to Qwen3 4B, Qwen3 14B, Gemma 3 12B and Hermes 3 8B. And Hermes 3 8B had been scored with an older version of the grader; with the version used for the others it drops from 26 to 22. The order of the models does not change. Old and corrected scores are side by side in [docs/experiment-1-bakeoff.md](docs/experiment-1-bakeoff.md).
+- **Corrected description.** Earlier versions called Experiment 1's questions general knowledge. That was wrong: every question came with short passages, and the models were told to answer only from them. Whether a model's training knowledge also helped was not measured.
+
+![Live cascade: correct answers and model time for four strategies](figures/live-cascade.svg)
 
 ---
 
@@ -118,7 +131,8 @@ One measured detail worth knowing if you build something similar: the same 14B m
 
 | Report | Question it answers | Headline |
 |---|---|---|
-| [Experiment 1: the bake-off](docs/experiment-1-bakeoff.md) | How do eight model-and-node combinations compare on 40 questions, and does chaining models beat picking one? | Oracle cascade 34 of 40 vs best single model 32 of 40 (upper bound: escalation decided by the grader; live router untested) |
+| [Experiment 1: the bake-off](docs/experiment-1-bakeoff.md) | How do eight model-and-node combinations compare on 40 questions, and does chaining models beat picking one? | Oracle cascade 35 of 40 vs best single model 33 of 40 (upper bound: escalation decided by the grader) |
+| [Live cascade](docs/live-cascade.md) (v1.4) | Does small-model-first routing still pay when the system cannot see the answer key? | No gain: 32 of 40, the same as the small model alone, in about 2.4 times the time (one run, on the questions the rule was designed on; not a held-out test) |
 | [Experiment 2: reasoning, memory and pushback](docs/experiment-2-reasoning.md) | Can four models reason, hold context, stay consistent and reject a false premise? | 46 of 47 correct: a ceiling effect that drove the next design |
 | [R5: document intelligence](docs/r5-document-intelligence.md) | Can models answer from a private corpus through real retrieval, and is retrieval or reasoning the weak link? | Retrieval holds up; the conflicting-documents case defeats every model |
 | [Sustained load and the chat-to-deck pipeline](docs/soak-and-deck-pipeline.md) (v1.1) | Does the cluster hold up for hours unattended, and can a local model drive a real document-building tool? | 1,355 requests, 0 failures, no slowdown; Qwen3 4B Instruct 10 of 10 decks passed all 12 checks |
@@ -177,7 +191,7 @@ A job-service prototype for distributing work across nodes also exists; it was p
 Four experiments give a coherent capability map for 8B to 14B models on this hardware. They are strong at taking in evidence and updating: diagnosis, revising a conclusion, rejecting a false premise, answering from retrieved documents. They are weak at exact multi-constraint work and at reconciling contradictions: the 12-constraint schedule, the conflicting-document case. That map points at an evidence-based routing system rather than a single "best model", and after Depth-1 the router chooses not only which model but which verified tool or workflow:
 
 - a fast small model (the 4B model in Experiment 1, the 8B models in Experiment 2), where it was among the fastest and most accurate on those sets, for straightforward requests;
-- escalation to a 12B or 14B model only where a live cascade test shows it pays (the Experiment 1 cascade was an upper bound), since it nearly doubles the time per answer;
+- escalation to a 12B or 14B model only where a live cascade test shows it pays; the first such test, on Experiment 1's questions, did not ([docs/live-cascade.md](docs/live-cascade.md)), so the small model alone remains the proposed default for that type of question;
 - the retrieval pipeline for anything document-grounded, where in R5 every completed answerable C3 answer had a supporting passage among its retrieved sources (16 of 16);
 - a model-plus-solver workflow for exact planning and scheduling, because no model tested did it alone (the workflow itself is the next thing to test);
 - and a human approval step for any task where a wrong answer matters, because the models did not resolve the one conflicting-evidence case tested.
@@ -198,9 +212,9 @@ The measure I keep coming back to is verified correct work per minute of wall-cl
 
 ### What is next
 
-Three experiments are in design and not run: Experiment 3 below, and the two version 1.2 designs (the quantization quality curve, and local visual generation, paused and not scored; a technical render test used its briefs, and an exploratory image survey is reported in version 1.3):
+Three experiments are in design and not run: Experiment 3 below, and the two version 1.2 designs (the quantization quality curve, and local visual generation, paused and not scored; a technical render test used its briefs, and an exploratory image survey is reported in versions 1.3 and 1.4):
 
-- **Experiment 3, larger models and the model-plus-solver workflow.** 20B to 32B models (gpt-oss 20B, DeepSeek-R1 32B, Mistral Small 24B, Qwen3 30B-A3B) on G3-1 (32 GB DDR4-2400), against matched smaller baselines on the same machine. There is already a baseline for that node: gpt-oss 20B ran on it in Experiment 1 (27 of 40, 6.6 tokens per second), so it is a known-feasible first candidate rather than a first attempt. Redesigned around the Depth-1 finding, it separates three capabilities and scores each on its own: constraint extraction (can the model turn natural-language requirements into correct structured constraints, including dependencies, prohibitions and exceptions), constraint solving and verification (can a deterministic solver produce and validate a feasible plan from them), and explanation (can the model explain the verified result without altering it). Smaller and larger models are compared on extraction before any pipeline gain is attributed to model size. It also expands D3 to at least three validated recovery scenarios per model. It begins with a resource-fit trial (does the model load, how fast, how much context) before any benchmarking.
+- **Experiment 3, larger models and the model-plus-solver workflow.** 20B to 32B models (gpt-oss 20B, DeepSeek-R1 32B, Mistral Small 24B, Qwen3 30B-A3B) on G3-1 (32 GB DDR4-2400), against matched smaller baselines on the same machine. There is already a baseline for that node: gpt-oss 20B ran on it in Experiment 1 (27 or 28 of 40, 6.6 tokens per second), so it is a known-feasible first candidate rather than a first attempt. Redesigned around the Depth-1 finding, it separates three capabilities and scores each on its own: constraint extraction (can the model turn natural-language requirements into correct structured constraints, including dependencies, prohibitions and exceptions), constraint solving and verification (can a deterministic solver produce and validate a feasible plan from them), and explanation (can the model explain the verified result without altering it). Smaller and larger models are compared on extraction before any pipeline gain is attributed to model size. It also expands D3 to at least three validated recovery scenarios per model. It begins with a resource-fit trial (does the model load, how fast, how much context) before any benchmarking.
 
 It feeds the routing system. See [docs/roadmap.md](docs/roadmap.md).
 
@@ -212,30 +226,32 @@ It feeds the routing system. See [docs/roadmap.md](docs/roadmap.md).
 
 **Question:** on identical questions, how do the available models compare on accuracy and speed, and does chaining a small model to larger ones beat picking one?
 
-**Setup:** a 40-question set covering factual recall, combining facts, numeric answers, questions whose answer is absent (the correct response is to say so), and false-premise questions. Eight model-and-node combinations, one model per node; some runs ran in parallel across nodes.
+**Setup:** a 40-question set in which every question comes with short passages to answer from, covering single facts, combining facts, numeric answers, questions whose answer is absent (the correct response is to say so), and false-premise questions. Eight model-and-node combinations, one model per node; some runs ran in parallel across nodes.
 
 ![Experiment 1: accuracy and speed per model and node](figures/exp1-accuracy-speed.svg)
 
 | Model | Node | Correct of 40 | Median tokens/s | Median answer time |
 |---|---|---|---|---|
-| Gemma 3 12B | G3-6, 24 GB DDR4-2400 | 32 | 2.9 | 59.7 s |
-| Qwen3 4B | G3-2, 16 GB DDR4-2400 | 31 | 9.6 | 11.1 s |
-| Qwen3 4B | G3-5, 16 GB DDR4-2400 | 31 | 9.8 | 10.7 s |
-| Qwen3 14B | G3-4, 32 GB DDR4-2400 | 29 | 2.8 | 48.4 s |
-| Qwen3 14B | G3-6, 24 GB DDR4-2400 | 29 | 2.2 | 50.8 s |
-| gpt-oss 20B | G3-1, 32 GB DDR4-2400 | 27 | 6.6 | 28.2 s |
-| Hermes 3 8B | G3-4, 32 GB DDR4-2400 | 26 | 5.5 | 30.3 s |
+| Gemma 3 12B | G3-6, 24 GB DDR4-2400 | 33 | 2.9 | 59.7 s |
+| Qwen3 4B | G3-2, 16 GB DDR4-2400 | 32 | 9.6 | 11.1 s |
+| Qwen3 4B | G3-5, 16 GB DDR4-2400 | 32 | 9.8 | 10.7 s |
+| Qwen3 14B | G3-4, 32 GB DDR4-2400 | 30 | 2.8 | 48.4 s |
+| Qwen3 14B | G3-6, 24 GB DDR4-2400 | 30 | 2.2 | 50.8 s |
+| gpt-oss 20B | G3-1, 32 GB DDR4-2400 | 27 or 28 | 6.6 | 28.2 s |
+| Hermes 3 8B | G3-4, 32 GB DDR4-2400 | 22 | 5.5 | 30.3 s |
 | Llama 3.1 8B | G3-5, 16 GB DDR4-2400 | 17 | 5.5 | 24.3 s |
 
-**The routing result.** The most useful finding was not which model won but what happened when they were chained. A cascade that tries the 4B model first and escalates to a larger model whenever the smaller one's answer is wrong beat every single model on accuracy. This is an upper bound: escalation was decided with knowledge of the correct answers, which a live system does not have, so a real router needs its own confidence signal, and that is not yet tested. The cascade was computed from the 7 October runs:
+Scores are corrected in version 1.4; the earlier ones are in the full report. The gpt-oss 20B answer to the affected question could not be re-checked for this version.
+
+**The routing result.** The most useful finding was not which model won but what happened when they were chained. A cascade that tries the 4B model first and escalates to a larger model whenever the smaller one's answer is wrong beat every single model on accuracy. This is an upper bound: escalation was decided with knowledge of the correct answers, which a live system does not have, so a real router needs its own signal. A first live test of the two-model version found no gain over the small model alone ([docs/live-cascade.md](docs/live-cascade.md)). The cascade was computed from the 7 October runs:
 
 | Strategy | Correct of 40 | Total time |
 |---|---|---|
-| Small model first, escalate to 14B, then 20B | **34** | 1101 s |
-| Small model first, escalate to 14B | 33 | 880 s |
-| Always the 4B model | 31 | 447 s |
-| Always the 14B model | 29 | 1910 s |
-| Always the 20B model | 27 | 1164 s |
+| Small model first, escalate to 14B, then 20B | **35** | at most 1101 s |
+| Small model first, escalate to 14B | 34 | at most 880 s |
+| Always the 4B model | 32 | 447 s |
+| Always the 14B model | 30 | 1910 s |
+| Always the 20B model | 27 or 28 | 1164 s |
 
 Running the 14B model on every question was the slowest option and not the most accurate. That result is the seed of the routing system this whole project is working toward.
 
@@ -245,7 +261,7 @@ Full report: [docs/experiment-1-bakeoff.md](docs/experiment-1-bakeoff.md)
 
 ### Experiment 2: reasoning, memory and pushback
 
-**Question:** beyond recall, can these models reason, hold information across turns, stay consistent, and push back on a false premise?
+**Question:** beyond answering from given passages, can these models reason, hold information across turns, stay consistent, and push back on a false premise?
 
 **Setup:** four models, each on its own node (Llama 3.1 8B on G3-5, 16 GB DDR4-2400; Hermes 3 8B on G3-4, 32 GB DDR4-2400; Gemma 3 12B on G3-6, 24 GB DDR4-2400; Qwen3 14B on G3-2, 16 GB DDR4-2400), on 12 held-out cases across six behaviors: multi-step reasoning, memory across turns, consistency under a valid correction, rejecting a false premise, accepting a valid correction, and retaining context through padded filler.
 
@@ -326,15 +342,16 @@ Full report: [docs/operational-depth-1.md](docs/operational-depth-1.md)
 
 ---
 
-## Project status (status verified through 28 October 2026, image generation through 1 December 2026; evidence re-hashed 18 October)
+## Project status (status verified through 28 October 2026, image generation and live cascade through 5 December 2026; evidence re-hashed 18 October)
 
-- **Experiments:** four complete, evidence re-hashed on 18 October 2026 with exceptions disclosed in docs/methodology.md (Experiment 1, Experiment 2, R5 pilot, Operational Depth-1). Experiment 3 protocol drafted and awaiting operator review; not yet run. Two further experiments are designed and not completed: the quantization quality curve (not run), and local visual generation (paused, not scored; a technical render test used its briefs on 30 November 2026). An exploratory image generation survey (two image models, six nodes) was run on 30 November and 1 December 2026; see docs/image-generation-results.md.
+- **Experiments:** four complete, evidence re-hashed on 18 October 2026 with exceptions disclosed in docs/methodology.md (Experiment 1, Experiment 2, R5 pilot, Operational Depth-1). Experiment 3 protocol drafted and awaiting operator review; not yet run. Two further experiments are designed and not completed: the quantization quality curve (not run), and local visual generation (paused, not scored; a technical render test used its briefs on 30 November 2026). An exploratory image generation survey (two image models, six nodes) was run on 30 November and 1 December 2026, with a 12-picture follow-up on 4 and 5 December; see docs/image-generation-results.md. A live cascade test was run on 2 December 2026; see docs/live-cascade.md.
 - **Model preservation:** the Dell cold archive is complete. The transfer finished on 23 October 2026 and all 83 files were independently re-hashed on the node that day, and an archive ledger listing every model and where its verified copies are was written the same day. Every copy-allowed model from the original download set now has at least one hash-verified copy on a cluster machine. One large model downloaded later, a candidate for a future load test, is still held only on the control machine's storage; a second copy needs its own approval. Further cold copies were added to the archive on 27 October; a cold copy is stored, not registered or used. Models pending licence review or held by operator decision stay outside operational scope.
 - **Control-machine independence from the staging drive:** the staging drive's evidence folder was copied to another drive and count-verified on 23 October 2026; the copy of its installer folder was started the same day and paused incomplete, so no verified copy of that folder is claimed. Its copy-allowed models each have at least one hash-verified copy on a cluster machine, as stated under Model preservation above. An earlier sweep found 37 active references to that drive on the control machine and none on the cluster nodes inspected (G3-1 was not inspected; changes there need their own approval): 32 repointable with reversible, hashed changes, 4 gated pending approval, 1 historical (32 + 4 + 1 = 37). Completing the repointing and a controlled drive-absent test are not yet recorded, so independence is not claimed.
 - **Safety boundaries:** unchanged. WAN port unplugged (operator check), no internet uplink, and no agent or remote command restarts G3-1 (32 GB DDR4-2400).
 - **Version 1.1 additions (results through 24 October 2026):** sustained-load soaks, the chat-to-deck pipeline and the retrieval bake-off are measured and reported; five new models are registered with single-request load tests only; the big-model trial is planned, not run.
 - **Version 1.2 (2 November 2026):** no new measured results; status refreshed, two experiment designs and the lessons from operating the cluster added. The big-model trial is still planned, not run.
-- **Version 1.3 (December 2026):** first measured image generation results (107 of 107 pictures rendered in two capability rounds, judged by eye); everything else in this status list is unchanged since version 1.2.
+- **Version 1.3 (December 2026):** first measured image generation results (107 of 107 pictures rendered in two capability rounds, judged by eye); everything else in this status list was unchanged since version 1.2.
+- **Version 1.4 (December 2026):** live cascade test (no gain over the small model alone) and 12 follow-up pictures, three of them at 1024 x 1024; scores and question description of Experiment 1 corrected. Big-model trial: one model run, not reported here. A larger model that was not on the original list, Qwen3.8 27B, was run on G3-4 in December 2026; its results are not part of this version.
 
 ---
 
@@ -353,10 +370,11 @@ docs/
   retrieval-bakeoff.md             keyword vs hybrid vs embeddings retrieval (v1.1)
   quantization-curve-design.md     planned quantization quality curve, design only (v1.2)
   visual-generation-design.md      planned local visual generation, design only (v1.2)
-  image-generation-results.md      exploratory image generation survey, measured (v1.3)
+  image-generation-results.md      exploratory image generation survey, measured (v1.3, extended v1.4)
+  live-cascade.md                  small-model-first routing tested live (v1.4)
   roadmap.md                       Experiment 3, the routing system
 figures/                           hero, architecture, findings, chart and design graphics (SVG, self-contained)
-  image-samples/                   sixteen sample pictures from the image generation survey (PNG, v1.3)
+  image-samples/                   nineteen sample pictures from the image generation survey (PNG, v1.3 and v1.4)
 LICENSE                            CC BY 4.0
 CITATION.cff                       citation metadata
 ```
@@ -376,7 +394,7 @@ The raw evidence behind every number here (run logs, per-answer outputs, scoreca
 
 This case study (text and figures) is licensed under the Creative Commons Attribution 4.0 International licence (CC BY 4.0). See [LICENSE](LICENSE). Code, when released, will carry its own licence.
 
-**How to cite.** Castillo, M. (2026). Measuring Useful Work on a CPU-Only Local AI Cluster, version 1.3. GitHub repository, licensed CC BY 4.0. The CITATION.cff file in this repository carries the same metadata.
+**How to cite.** Castillo, M. (2026). Measuring Useful Work on a CPU-Only Local AI Cluster, version 1.4. GitHub repository, licensed CC BY 4.0. The CITATION.cff file in this repository carries the same metadata.
 
 ---
 

@@ -79,10 +79,12 @@ The analysis method was tested on the recorded per-question verdicts from Experi
 
 | Comparison | Difference | Regressions | Improvements | Exact McNemar p |
 |---|---|---|---|---|
-| Hermes 3 8B vs Gemma 3 12B | -15.0 pp (26 vs 32 of 40 correct; 95% interval -27.5 to -2.5) | 7 | 1 | 0.070 |
-| Llama 3.1 8B vs Gemma 3 12B | -37.5 pp (17 vs 32 of 40 correct) | 15 | 0 | below 0.001 |
+| Hermes 3 8B vs Gemma 3 12B | -27.5 pp (22 vs 33 of 40 correct; 95% interval -42.5 to -12.5) | 12 | 1 | 0.003 |
+| Llama 3.1 8B vs Gemma 3 12B | -40.0 pp (17 vs 33 of 40 correct) | 16 | 0 | below 0.001 |
 
-The lesson: on 40 questions, even a 15-point gap between two different model families does not reach significance by this test, although its interval excludes zero. Quantization gaps are expected to be smaller than gaps between model families, so Phase A alone cannot confirm a small loss. The same check also reproduced the pooled generation speeds in Experiment 1's private run record to two decimals (pooled figures, not the medians shown on the Experiment 1 page; CALCULATED).
+Corrected in version 1.4: earlier versions showed 26 against 32 for Hermes (p 0.070) and 17 against 32 for Llama, from scores that have since been corrected ([experiment-1-bakeoff.md](experiment-1-bakeoff.md)).
+
+The lesson: on 40 questions, gaps of 27 to 40 points between model families are clear by this test. The uncorrected 15-point gap was not, and the simulation above shows that smaller gaps usually are not either. Quantization gaps are expected to be smaller than gaps between model families, so Phase A alone cannot confirm a small loss. The same check also reproduced the pooled generation speeds in Experiment 1's private run record to two decimals (pooled figures, not the medians shown on the Experiment 1 page; CALCULATED).
 
 ## Two phases
 
@@ -103,5 +105,5 @@ Temperature will be logged from the CPU digital sensor throughout. The run stops
 
 - One model, one node, one prompt format: results may not transfer to other models or hardware.
 - Phase A alone cannot confirm a small loss, as shown above.
-- The question set is general knowledge, so it partly rewards memorisation; see the limitations in [experiment-1-bakeoff.md](experiment-1-bakeoff.md).
+- The question set hands the model the passages it needs, so it tests answering from given text, not finding documents (corrected in version 1.4); see the limitations in [experiment-1-bakeoff.md](experiment-1-bakeoff.md).
 - Nothing on this page is a result. See [roadmap.md](roadmap.md) for how this fits the wider plan.

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="400" viewBox="0 0 760 400" role="img" aria-labelledby="t d">
+  <title id="t">Live cascade: correct answers and model time for four strategies on the same 40 questions</title>
+  <desc id="d">Always the 4B model: 32 of 40 correct in 517 seconds. Always the 14B model: 30 of 40 in 1,884 seconds. Live cascade with a rule fixed before the run: 32 of 40 in 1,232 seconds. Cascade that escalates using the answer key, an upper bound: 34 of 40 in 873 seconds. One run on development questions; differences of about 3 questions are within one standard error.</desc>
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: #F4F8FF; }
+    .t { font-size: 18px; font-weight: 700; }
+    .sub { font-size: 13px; fill: #C8DAED; }
+    .s { font-size: 12.5px; fill: #C8DAED; }
+    .s1 { font-size: 13px; font-weight: 700; }
+    .v { font-size: 13px; font-weight: 700; }
+    .k { font-size: 12px; font-weight: 700; fill: #C8DAED; }
+    .base { stroke: #C8DAED; stroke-width: 1; }
+  </style>
+  <rect width="760" height="400" fill="#081827"/>
+  <text x="20" y="30" class="t">The live cascade matched the small model and took about 2.4 times as long</text>
+  <text x="20" y="50" class="sub">Same 40 questions for every strategy. The live rule decides from the small model's own answers, without the key.</text>
+  <text x="250" y="86" class="k">Correct answers, of 40</text>
+  <text x="500" y="86" class="k">Model time, seconds</text>
+  <text x="20" y="111" class="s1">Always the 4B model</text>
+  <text x="20" y="127" class="s">no escalation</text>
+  <path d="M250 100 h148.0 a4 4 0 0 1 4 4 v16 a4 4 0 0 1 -4 4 h-148.0 z" fill="#2678DC"/>
+  <text x="410.0" y="117" class="v">32</text>
+  <path d="M500 100 h49.5 a4 4 0 0 1 4 4 v16 a4 4 0 0 1 -4 4 h-49.5 z" fill="#2678DC"/>
+  <text x="561.5" y="117" class="v">517</text>
+  <text x="20" y="167" class="s1">Always the 14B model</text>
+  <text x="20" y="183" class="s">no small model</text>
+  <path d="M250 156 h138.5 a4 4 0 0 1 4 4 v16 a4 4 0 0 1 -4 4 h-138.5 z" fill="#2678DC"/>
+  <text x="400.5" y="173" class="v">30</text>
+  <path d="M500 156 h191.0 a4 4 0 0 1 4 4 v16 a4 4 0 0 1 -4 4 h-191.0 z" fill="#2678DC"/>
+  <text x="703.0" y="173" class="v">1,884</text>
+  <text x="20" y="223" class="s1">Live cascade</text>
+  <text x="20" y="239" class="s">rule fixed before the run</text>
+  <path d="M250 212 h148.0 a4 4 0 0 1 4 4 v16 a4 4 0 0 1 -4 4 h-148.0 z" fill="#F28A45"/>
+  <text x="410.0" y="229" class="v">32</text>
+  <path d="M500 212 h123.6 a4 4 0 0 1 4 4 v16 a4 4 0 0 1 -4 4 h-123.6 z" fill="#F28A45"/>
+  <text x="635.6" y="229" class="v">1,232</text>
+  <text x="20" y="279" class="s1">Cascade that knows the answers</text>
+  <text x="20" y="295" class="s">upper bound, not usable live</text>
+  <path d="M250 268 h157.5 a4 4 0 0 1 4 4 v16 a4 4 0 0 1 -4 4 h-157.5 z" fill="#5A6F86"/>
+  <text x="419.5" y="285" class="v">34</text>
+  <path d="M500 268 h86.4 a4 4 0 0 1 4 4 v16 a4 4 0 0 1 -4 4 h-86.4 z" fill="#5A6F86"/>
+  <text x="598.4" y="285" class="v">873</text>
+  <line x1="250" x2="250" y1="94" y2="302" class="base"/>
+  <line x1="500" x2="500" y1="94" y2="302" class="base"/>
+  <text x="20" y="336" class="sub">One run, 40 development questions the rule was designed on. One standard error is about 3 questions, so the</text>
+  <text x="20" y="354" class="sub">accuracy differences are within noise. Model time is the sum of the calls each strategy needs, one after another.</text>
+</svg>
